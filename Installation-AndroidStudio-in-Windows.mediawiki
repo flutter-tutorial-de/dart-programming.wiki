@@ -1,0 +1,9 @@
+= Installation =
+
+Zum Zeitpunkt des Erstellens des Tutorials war die Version 4.2, die zum Erstellen von Programmen für Linux bzw. Win10 notwendig ist, 
+noch eine Beta-Version. Daher lautet der Link:
+* [https://developer.android.com/studio/preview Download Beta-Version]
+Später gilt der Link:
+* [https://developer.android.com/studio Download Stabile Version]
+
+* Version herunterladen und installieren
