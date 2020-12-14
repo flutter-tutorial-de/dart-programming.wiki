@@ -1,0 +1,17 @@
+= Zielsetzung =
+
+Dieses Tutorial soll den Leser anleiten, Programmierkenntnisse in Dart zu erweitern, indem kleine Programme vorgestellt werden.
+Es wird vorausgesetzt, dass Grundkenntnisse von Dart vorhanden sind, wie sie 
+[https://github.com/flutter-tutorial-de/dart-basics-tutorial/wiki diesem Tutorial] vermittelt.
+
+Die Programme werden Schritt für Schritt erklärt.
+
+Arbeitsmittel ist AndroidStudio, eine kostenfreie Entwicklungsumgebung.
+
+Die vorgestellten Programme sind Kommandozeilenprogramme, haben also keine grafische Oberfläche. Letztere werden in einem weiteren Tutorial vorgestellt.
+
+= Inhalt =
+
+* [[Installation AndroidStudio in Linux]] oder [[Installation AndroidStudio in Windows]]
+* [[LinkGrabber]]: extrahieren aller Links aus einer HTML-Seite
+
