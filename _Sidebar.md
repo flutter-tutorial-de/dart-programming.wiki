@@ -1,1 +1,2 @@
 * [[Installation IdeaIC]]
+* [[Konfiguration IdeaIC]]
