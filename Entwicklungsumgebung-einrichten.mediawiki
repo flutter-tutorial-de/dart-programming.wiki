@@ -1,0 +1,67 @@
+= Links =
+* [[Home]]
+* [[IdeaIC installieren]]
+
+= Einleitung =
+Das Tutorial setzt eine bestimmte Arbeitsumgebung voraus: 
+Wo liegen die Projektdateien, wie compiliere ich ein Projekt usw.
+
+Um das zu erreichen und ein effizientes Arbeiten zu ermöglichen, dienen folgende Arbeiten.
+
+= Windows =
+* Entwicklungsverzeichnis c:\dev anlegen
+** Explorer öffnen (gelbes Ordnersymbol mit blauem "Henkel")
+** Links auf "Dieser PC" klicken, <code>Laufwerk C:</code> doppelklicken
+** In der Spalte ganz rechts (im weißen Bereich) '''rechte''' Maustaste: im Menü <code>Neu</code> auf <code>></code> klicken <code>Ordner</code> anklicken
+** Es wird ein neuer Ordner angelegt, der Name ist blau <code>Neuer Ordner</code>, diesen Namen mit <code>dev</code> ersetzen.
+** Wenn das nicht geklappt hat: den Ordner <code>Neuer Ordner</code> umbenennen: '''rechte''' Maustaste <code>Umbenennen</code>
+* Unterverzeichnis c:\dev\bin anlegen
+** Im Explorer den vorher angelegten Ordner c:\dev doppelklicken
+** Wie oben einen Ordner <code>bin</code> anlegen
+== Scripte anlegen ==
+* In c:\dev\bin\dcompile.bat anlegen:
+<pre>@echo off
+if not exist bin\%1.dart goto error
+c:\dart-sdk\bin\dart2native bin\%1.dart -o c:\dev\bin\%1.exe
+goto end
+:error
+echo "Datei nicht gefunden: bin/%1.dart
+goto end
+:end
+</pre>
+* In c:\dev\bin\gdev.bat anlegen:
+<pre>@echo off
+c:
+cd \dev
+if "%1" == "" goto end
+cd %1
+:end
+</pre>
+
+== Systempfad erweitern ==
+
+=== Kommandozeile ===
+* Entweder nur für den aktuellen Benutzer:
+** Eingabeaufforderung starten: Windows-Symbol rechts unten, <code>eingabe<code> eintippen, Symbol <code>Eingabeaufforderung</code> doppelklicken
+<pre>setx PATH "c:\dev\bin;%PATH%"
+</pre>
+* oder für alle  Benutzer:
+** Eingabeaufforderung als Administrator starten: Windows-Symbol rechts unten, <code>eingabe<code> eintippen, Symbol <code>Eingabeaufforderung</code> mit '''rechter''' Maustaste anklicken: Im Menü "Als Administrator starten" anklicken
+<pre>setx /M PATH "c:\dev\bin;%PATH%"
+</pre>
+
+=== Interaktiv ===
+* Systemsteuerung aufrufen: Auf Windows-Symbol links unten klicken, <code>systemsteuerung</code> eintippen. Es erscheint ein Symbol "Systemsteuerung", das anklicken.
+* <code>System und Sicherheit</code> anklicken
+* <code>System</code> anklicken
+* Linke Spalte: <code>erweiterte Systemeinstellungen</code>
+* unten rechts: Button <code>Umgebungsvariablen</code>
+* Es gibt zwei Bereiche: oben Benutzervariablen, unten Systemvariablen, wir benötigen Systemvariablen:
+* In der Liste <code>Path</code> anklicken
+* Button <code>Bearbeiten</code>
+* Rechte Spalte: <code>Neu</code>
+* <code>c:\dev\bin</code> eintragen
+* Solange rechts auf <code>Nach oben</code> klicken, bis der Eintrag ganz oben steht.
+* <code>OK</code>
+* <code>OK</code>
+* <code>OK</code>
