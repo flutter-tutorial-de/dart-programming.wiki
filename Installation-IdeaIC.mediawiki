@@ -1,0 +1,65 @@
+= Links =
+
+* [[IdeaIC konfigurieren]]
+
+= Einleitung =
+Glossar: '''IDE''': integrated development environment, integrierte Entwicklungsumgebung
+
+Ich habe die Idea-IDE von JetBrains als Arbeitsmittel gewählt, da diese für diesen Zweck kostenfrei benutzt werden darf 
+und für die reine Dart-Entwicklung mehr Komfort bietet als AndroidStudio von Google.
+
+Da AndroidStudio eine Spezialversion der Idea-IDE ist, können die in diesem Tutorial erworbenen Kenntnisse im Umgang mit der IDE beim
+nächsten Tutorial, das mit AndroidStudio arbeitet,  genutzt werden.
+
+= Installation unter Linux =
+= Voraussetzungen =
+* Plattenplatz:
+** IdeaIC: ca 2 GByte
+** Dart-SDK: ca. 1 GByte
+** Cache in .local/share/JetBrains/IdeaIC*: mindestens 1 GByte
+
+Empfehlung: mindestens 10 GByte
+
+= Dart-SDK installieren =
+<pre>sudo -s
+apt-get update
+apt-get install apt-transport-https
+sh -c 'wget -qO- https://dl-ssl.google.com/linux/linux_signing_key.pub | apt-key add -'
+sh -c 'wget -qO- https://storage.googleapis.com/download.dartlang.org/linux/debian/dart_stable.list > /etc/apt/sources.list.d/dart_stable.list'
+apt update
+apt install dart
+</pre>
+
+== Download ==
+* https://www.jetbrains.com/de-de/idea/download
+* Die "Community"-Variante herunterladen
+
+Das Paket herunterladen, z.B. ins persönliche Download-Verzeichnis.
+== Idea-IC installieren ==
+<pre>
+cd
+tar xzf Downloads/ideaIC-*.tar.gz
+ln -s ideaIC-* ideaIC
+cd ideaIC/bin
+./idea.sh
+</pre>
+* Verknüpfung auf ~/ideaIC/bin/idea.sh anlegen
+
+= Installation unter Windows =
+== Voraussetzungen ==
+* Plattenplatz:
+** IdeaIC: ca 1.5 GByte
+** Dart-SDK: ca. 600 MByte
+
+Empfehlung: mindestens 3 GByte
+
+== Dart-SDK installieren ==
+* [https://dart.dev/tools/sdk/archive Download], die Variante für x64
+* Diese Zip-Datei nach c:\dart-sdk entpacken
+
+== Idea-IC installieren ==
+* [https://jetbrains.com/de-de/idea/download Download] herunterladen (ideaC-*.exe)
+* Die "Community"-Variante herunterladen
+* Datei ausführen
+
+* Verknüpfung auf c:\Programme/JetBrains/IntelliJ IDEA Community Edition *\idea.exe erstellen
