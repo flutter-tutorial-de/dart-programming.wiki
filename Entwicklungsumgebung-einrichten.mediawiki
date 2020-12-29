@@ -8,6 +8,45 @@ Wo liegen die Projektdateien, wie compiliere ich ein Projekt usw.
 
 Um das zu erreichen und ein effizientes Arbeiten zu ermöglichen, dienen folgende Arbeiten.
 
+= Linux =
+* Im Terminal ausführen:
+<pre>
+FN=$HOME/.profile
+if [ -e $FN ]; then
+  echo "$FN existiert schon"
+else
+  cat >$FN <<'EOS'
+#! /bin/bash
+if [ $(expr $PATH : ".*/usr/local/bin") = 0 ] ; then
+        export PATH=$PATH:/usr/local/bin
+fi
+if [ $(expr $PATH : ".*$HOME/dev/bin") = 0 ] ; then
+        export PATH=$PATH:$HOME/dev/bin
+fi
+alias gdev="cd ~/dev"
+alias e_pl="vi $HOME/.profile"
+EOS
+fi
+grep "source /p" $HOME/.bashrc || echo "source /p" >> $HOME/.bashrc
+mkdir -p $HOME/dev/bin
+FN=$HOME/dev/bin/dcompile
+if [ -e $FN ]; then
+  echo "$FN existiert schon"
+else
+  cat >$FN <<'EOS'
+#! /bin/bash
+if [ -z "$1" ]; then
+  echo "Benutzung: dcompile SOURCE"
+  echo "Beispiel: dcompile test"
+elif [ ! -e bin\$1.dart ]; then
+  echo "Datei nicht gefunden: bin/$1.dart
+else
+  $HOME/dart-sdk/bin/dart2native bin\$1.dart -o ~/dev/bin/$1
+  ls -ld ~/dev/bin/$1
+fi
+EOS
+fi
+</pre>
 = Windows =
 == Entwicklungsverzeichnis c:\dev anlegen ==
 
