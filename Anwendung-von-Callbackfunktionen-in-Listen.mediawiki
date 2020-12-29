@@ -1,0 +1,99 @@
+= Links =
+* [[Callbackfunktion]]
+* [https://api.dart.dev/stable/2.7.0/dart-core/List-class.html Komplette Beschreibung der Klasse <code>List</code>]
+
+= Einfach verständliche Methoden =
+Ausführbar in [https://dartpad.dev dartpad.dev]:
+<pre>void say(String prefix, List<String> list){
+  print("= $prefix:");
+  print(list.join('\n'));
+}
+void main(){
+  final list = ["Dunkel war's", 'der Mond schien helle', 'als ein Auto blitzeschnelle', 'langsam um die runde Ecke fuhr'];
+  print('= Das ganze Gedicht:');
+  list.forEach(print);
+  final filterAU = (String line) => line.contains('a') && line.contains('u');
+  print('"a" und "u" kommen zuerst vor in Zeile ' + (1 + list.indexWhere(filterAU)).toString());
+  print('"a" und "u" kommen zuletzt vor in Zeile ' + (1 +   list.lastIndexWhere(filterAU)).toString());
+  var list2 = list.toList();
+  list2.removeWhere((line) => line.contains('z'));
+  say('Ohne "z"', list2);
+  list2 = list.toList();
+  list2.retainWhere((line) => line.length > 25);
+  say('Länger als 25 Zeichen', list2);
+  print("Erste Zeile mit gerader Wortzahl: " + list.firstWhere((String line) => line.split(' ').length % 2 == 0));
+  print("Letzte Zeile mit ungerader Wortzahl: " + list.lastWhere((String line) => line.split(' ').length % 2 == 1, orElse: () => '<nicht gefunden>'));
+}
+</pre>
+* <code>list.forEach(print)</code> Die Methode <code>forEach</code> führt die Callbackfunktion für jedes Element aus. In diesem Fall wird <code>print()</code> als Callbackfunktion genutzt. Das passt, da <code>print()</code> als Parameter einen String erwartet.
+* <code>filterAU = (String line) => line.contains('a') && line.contains('u');</code> Wir definieren eine Filterfunktion als Variable namens <code>filterAU</code>, da dieser Filter dann zweimal gebraucht wird. Die Funktion Hat den Parameter <code>line</code> und liefert den Wert <code>true</code> genau dann, wenn in <code>line</code> sowohl 'a' als auch 'u' vorkommen.
+* <code> + (1 + list.indexWhere(filterAU)).toString()</code> Die Methode <code>indexWhere()</code> liefert den ersten Index der Liste, bei der die Testfunktion (hier <code>filterAU</code>) den Wert <code>true</code> liefert. Auf diesen Index wird 1 addiert da wir die Zeilennummern bei 1 und nicht bei 0 beginnen lassen. Diese Zeilennummer wird dann mit der Methode <code>toString()</code> in einen String gewandelt, der an den String <code>Erste Zeile mit gerader Wortzahl: </code> angehängt werden kann.
+* <code>lastIndexWhere()</code> funktioniert wie <code>indexWhere()</code>, nur dass der letzte Index zurückgeliefert wird.
+* <code>var list2 = list.toList();</code> Hier erstellen wir eine Kopie namens <code>list2</code> der Liste <code>list</code>. Das ist nötig, weil wir den Wert von <code>list</code> nicht ändern wollen (und auch nicht können, da '''final''').
+* <code>list2.removeWhere((line) => line.contains('z'));</code> Die Methode <code>removeWhere()</code> löscht alle Elemente, bei der die Testfunktion <code>true</code> liefert.
+* <code>list2.retainWhere((line) => line.length > 25);;</code> Die Methode <code>retainsWhere()</code> lässt alle Elemente, bei der die Testfunktion <code>true</code> liefert, alle anderen Elemente werden gelöscht.
+* <code>list.firstWhere((String line) => line.split(' ').length % 2 == 0)</code> Die Methode <code>firstWhere</code> liefert das erste Element, für die die Testfunktion <code>true</code> abliefert. Unsere Testfunktion teilt <code>line</code> mittels <code>split(' ')</code> in ein Liste von Wörtern auf, deren Anzahl dann mit der Länge der Liste mittels Attribut <code>length</code> auf "gerade" geprüft wird, mathematisch ob der Rest module 2 gleich der Zahl 0 ist.
+* <code>list.lastWhere((String line) => line.split(' ').length % 2 == 1, orElse: () => '<nicht gefunden>')</code> Die Methode <code>firstWhere</code> liefert das letzte Element, für die die Testfunktion <code>true</code> abliefert. Unsere Testfunktion teilt <code>line</code> mittels <code>split(' ')</code> in ein Liste von Wörtern auf, deren Anzahl dann mit der Länge der Liste mittels Attribut <code>length</code> auf "ungerade" geprüft wird, mathematisch ob der Rest module 2 gleich der Zahl 1 ist. Es wird noch der benannte Parameter <code>orElse</code> benutzt. Der kommt zum Tragen, wenn kein Element gefunden wird. Die Callbackfunktion <code>orElse</code> hat keinen Parameter und muss einen String zurückliefern, in unserem Beispiel <code><nicht gefunden</code>
+Hinweis: Bei den Methoden <code>firstWhere</code> und <code>lastWhere</code> muss sichergestellt sein, dass die Callbackfunktion mindestens einmal <code>true</code> liefert. Wenn nicht, muss die benannte Callbackfunktion <code>orElse</code> angegeben werden.
+
+= Sortieren =
+<pre>void main(){
+  final list = ["Dunkel war's", 'der Mond schien helle', 'als ein Auto blitzeschnelle', 'langsam um die runde Ecke fuhr'];
+  list.sort((String s1, String s2) => s1.split(' ').last.compareTo(s2.split(' ').last));
+  print('= Sortiert nach letztem Wort', list.join('\n');
+}
+</pre>
+* <code>list.sort((String s1, String s2) => s1.split(' ').last.compareTo(s2.split(' ').last));</code> Damit sortieren wir die Liste <code>list</code>.
+* Bei der Sortierung finden Vergleiche von jeweils zwei Elementen der Liste statt. Die Callbackfunktion erledigt genau diesen Vergleich.
+* Die Parameter der Callbackfunktion <code>(String s1, String s2)</code> sind also zwei Elemente der Liste.
+* Die Callbackfunktion liefert 0 zurück, wenn die Elemente gleich sind, liefert einen negativen Wert, wenn <code>s1</code> kleiner als <code>s2</code> ist und einen positiven Wert, wenn <code>s1</code> größer als <code>s2</code> ist.
+* In unserem Beispiel zerlegen wir das Element <code>s1</code> mittels <code>split(' ')</code> in eine Liste von Wörtern, die Methode <code>last()</code> liefert das letzte Element der Liste. Diesen String vergleichen wir mit der Methode <code>compareTo()</code> mit dem letzten Wort des zweiten Elements <code>s2</code>. <code>compareTo()</code> liefert genau die geforderten Werte ab, <code>0</code> für Gleichheit, einen negativen Wert für kleinere und einen positiven Wert für einen größeren Vergleichswert.
+
+= Eine Liste aus einer anderen generieren: <code>map()</code> =
+Oft wollen wir aus einem Feld ein anderes generieren: Beispielsweise haben wir eine Liste von Personen und wollen eine Liste, die genau die Namen der Personen enthält:
+<pre>class Person {
+  final String name;
+  final int year;
+  Person(this.name, this.year);
+}
+void main(){
+  final persons = [ Person('Huber', 1970), Person('Mayer', 2004), Person('Miller', 1990)];
+  final names = persons.map((element) => element.name);
+  print('Namen: ' + names.join(' '));
+}
+</pre>
+
+= Alle Elememente zusammenfassen: <code>fold()</code> und <code>reduce()</code> =
+* Die Methode <code>fold()</code> ruft für jedes Element die Callbackfunktion <code>combine()</code> auf.
+* <code>combine()</code> hat zwei Parameter, den vorher berechneten Wert <code>previous</code> und das aktuelle Listenelement <code>element</code>.
+* <code>combine()</code> liefert den daraus berechneten neuen Wert zurück.
+* Der erste Aufruf von <code>combine()</code> beginnt mit dem ersten Parameter von <code>fold()</code>
+<pre>class Person {
+  final String name;
+  final int year;
+  Person(this.name, this.year);
+}
+void main(){
+  final persons = [ Person('Huber', 1970), Person('Mayer', 2004), Person('Miller', 1990)];
+  final sumYears = persons.fold(0, (int previous, Person element) => previous + person.year);
+  print('Durchschnittsgeburtsjahr: ${sumYears ~/ persons.length}');
+}
+</pre>
+* <code>persons.fold(0, (int previous, Person person) => previous + person.year)</code> Der Anfangswert der Berechnung ist <code>0</code> (der erste Parameter von <code>fold()</code>.
+* Jeder weitere Wert wird aus dem Vorgängerwert <code>previous</code> und dem Geburtsjahr der aktuellen Person berechnet, nämlich der Summe.
+* <code>sumYears ~/ persons.length</code> Der Durchschnitt berechnet sich aus der Summe dividiert durch die Anzahl, der Listenlänge. Hinweis:  <code>~/</code> ist Ganzzahldivision
+
+Die Methode <code>reduce()</code> ist ähnlich, nur dass die Datentypen von <code>previous</code> und <code>element</code> gleich sind, nämlich dem Datentyp eines Listenelements.
+* <code>reduce()</code> benötigt mindestens ein Element in der Liste.
+* <code>reduce(f)</code> ist eine Abkürzung von <code>list.skip(1).fold(list.first, f)</code>
+* <code>reduce()</code> ist viel eingeschränkter als <code>fold()</code>
+<pre>
+void main(){
+  final data = [ -9, 22, 3, 44, 0 ];
+  final sum = data.reduce((int previous, int element) => previous + element);
+  print('Summe: $sum');
+}
+</pre>
+Anmerkung: Die Quadratsumme kann mit <code>reduce()</code> nicht berechnet werden, da der erste Wert dann nicht quadriert wird.
+
+
