@@ -1,6 +1,6 @@
 = Links =
 * [[Home]]
-* [[IdeaIC installieren]]
+* [[Installation IdeaIC]]
 
 = Einleitung =
 Das Tutorial setzt eine bestimmte Arbeitsumgebung voraus: 
@@ -9,15 +9,24 @@ Wo liegen die Projektdateien, wie compiliere ich ein Projekt usw.
 Um das zu erreichen und ein effizientes Arbeiten zu ermöglichen, dienen folgende Arbeiten.
 
 = Windows =
-* Entwicklungsverzeichnis c:\dev anlegen
-** Explorer öffnen (gelbes Ordnersymbol mit blauem "Henkel")
-** Links auf "Dieser PC" klicken, <code>Laufwerk C:</code> doppelklicken
-** In der Spalte ganz rechts (im weißen Bereich) '''rechte''' Maustaste: im Menü <code>Neu</code> auf <code>></code> klicken <code>Ordner</code> anklicken
-** Es wird ein neuer Ordner angelegt, der Name ist blau <code>Neuer Ordner</code>, diesen Namen mit <code>dev</code> ersetzen.
-** Wenn das nicht geklappt hat: den Ordner <code>Neuer Ordner</code> umbenennen: '''rechte''' Maustaste <code>Umbenennen</code>
+== Entwicklungsverzeichnis c:\dev anlegen ==
+
+=== Eingabeaufforderung ===
+* Eingabeaufforderung aufrufen
+<pre>mkdir c:\dev
+mkdir c:\dev\bin
+</pre>
+
+=== Interaktiv ===
+* Explorer öffnen (gelbes Ordnersymbol mit blauem "Henkel")
+* Links auf "Dieser PC" klicken, <code>Laufwerk C:</code> doppelklicken
+* In der Spalte ganz rechts (im weißen Bereich) '''rechte''' Maustaste: im Menü <code>Neu</code> auf <code>></code> klicken <code>Ordner</code> anklicken
+* Es wird ein neuer Ordner angelegt, der Name ist blau <code>Neuer Ordner</code>, diesen Namen mit <code>dev</code> ersetzen.
+* Wenn das nicht geklappt hat: den Ordner <code>Neuer Ordner</code> umbenennen: '''rechte''' Maustaste <code>Umbenennen</code>
 * Unterverzeichnis c:\dev\bin anlegen
 ** Im Explorer den vorher angelegten Ordner c:\dev doppelklicken
 ** Wie oben einen Ordner <code>bin</code> anlegen
+
 == Scripte anlegen ==
 * In c:\dev\bin\dcompile.bat anlegen:
 <pre>@echo off
