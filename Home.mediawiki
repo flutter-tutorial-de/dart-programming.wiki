@@ -15,6 +15,7 @@ Die vorgestellten Programme sind Kommandozeilenprogramme, haben also keine grafi
 * [[Installation IdeaIC]]
 * [[Entwicklungsumgebung einrichten]]
 * [[Textsuche in einer Datei]]
+* [[Pakete in Dart nutzen]]
 * [[Textsuche im Dateibaum]]
 
 
