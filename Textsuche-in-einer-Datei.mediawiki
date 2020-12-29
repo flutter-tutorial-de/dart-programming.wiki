@@ -1,0 +1,129 @@
+= Zielsetzung =
+
+Unser erstes Projekt ist eine einfache Textsuche in einer Datei.
+
+Dabei lernen wir die Schritte kennen, wie ein selbständiges Programm erstellt wird, mit Hilfe der Entwicklungsumgebung IdeaIC.
+
+= Kenntnisse =
+* Projekt erstellen
+* Dart: 
+** Programmargument auswerten
+** Datei lesen
+** Suche nach regulärem Ausdruck
+
+= Projekt erstellen =
+* IdeaIC starten
+* Menü: <code>File</code> - <code>New</code> - <Project>
+* Linke Spalte: <code>Dart</code>
+* Dart-SDK:
+** Windows: c:\dart-sdk
+** Linux: ~/dart-sdk
+* Es erscheint eine Listbox, dort <code>Console-Application a command-line application sample</code> anklicken
+* <code>Next</code>-Button 
+* Project name: <code>dsuche</code>
+* Project loction:
+** Linux: <code>~/dev/dsuche</code>
+** Windows: <code>c:\dev\dsuche</code>
+* <code>Finish</code>-Button
+Damit ist das Projekt names <code>dsuche</code> erstellt.
+
+= Projekt erkunden =
+* Linke Spalte: <code>Projects</code> anklicken
+* Es wird ein Ordner namens <code>dsuche</code> sichtbar
+* auf das Symbol ">" klicken, dann klappt das Verzeichnis aus
+* Im Unterverzeichnis <code>bin</code> liegt die Datei mit dem Hauptprogramm, <code>dsuche.dart</code>
+* Im Unterverzeichnis <code>lib</code> liegt eine zweite Datei <code>dsuche.dart</code>, die ergänzenden Code enthält. In diesem Projekt brauchen wir diese Datei nicht. also löschen: <code>Rechte Maustaste</code> - <code>Delete</code>
+* ziemlich unten gibt es die Datei <code>pubspec.yaml</code> Dort werden Pakete eingetragen. In diesem Projekt brauchen wir nichts zusätzliches, daher bleibt die Datei unverändert.
+
+= Programmcode in dsuche.dart =
+* links in der Projektansicht die Datei bin\dsuche.dart anklicken
+* Kopiere folgenden Code in diese Datei:
+<pre>import 'dart:io';
+/// Durchsuchen einer Datei nach einem regulären Ausdruck.
+/// [args]: Programm-Argumente, z.B. [r'https?://', 'rechnung.txt']
+void main(List<String> args) {
+  if (args.length < 2){
+    print('Gebrauch: dsuche <suchmuster> <date>\nBeispiel: dsuche "https?://" rechnung.txt');
+  } else {
+    final lines = File(args[1]).readAsLinesSync();
+    RegExp regExp = RegExp(args[0], caseSensitive: false);
+    for (var line in lines){
+      if (regExp.firstMatch(line) != null){
+        print(line);
+      }
+    }
+  }
+}
+</pre>
+* <code>import 'dart:io';</code> Wir verwenden eine Bibliothek, näheres folgt im folgenden Kapitel.
+* <code>void main(List<String> args)</code> Hier unterscheidet sich die Funktion <code>main()</code> von früheren Beispielen: 
+** Es wird eine Liste von Strings im Parameter <code>args</code> übergeben.
+** Das sind die sogenannten Programmparameter: Wird das Programm in der Eingabeaufforderung aufgerufen, kann man diesem zusätzliche Informationen mitgeben, in unserem Fall, welcher Text gesucht wird und in welcher Datei. Diese Informationen landen in dem Parameter <code>args</code>
+* <code>args.length < 2</code> Wir prüfen, ob weniger als zwei Parameter angegeben wurden. Wenn ja, geben wir eine Fehlermeldung aus und sind fertig.
+* <code>final lines = File(args[1]).readAsLinesSync();</code> Wir benutzen die Bibliothek <code>dart:io</code> zum Einlesen der Datei:
+** <code>File(args[1])</code>erstellt ein Objekt der Klasse <code>File</code>, das mit dem 2.ten Argument spezifiziert wird.
+** Hinweis: das erste Argument ist args[0]
+** Die Methode <code>readAsLinesSync()</code> der Klasse <code>File</code> liest den Inhalt der Datei und liefert die einzelnen Zeilen in einer Liste von Strings ab, die bei uns in der Variablen <code>lines</code> gespeichert wird.
+* <code>RegExp regExp = RegExp(args[0], caseSensitive: false)</code> Aus dem ersten Programmargument <code>args[0]</code> erzeugen wir ein Objekt der Klasse <code>RegExp</code>, mit der Option <code>caseSensitive</code> false, d.h. Groß-/Kleinschreibung ist bei der Stringsuche egal.
+* <code>for (var line in lines)</code> Mit dieser Schleife verarbeiten wir Zeile für Zeile, die jeweils in der Variable <code>line</code> zur Verfügung steht.
+* <code>regExp.firstMatch(line) != null</code> Wir prüfen, ob der Suchstring im Objekt <code>regExpr</code> in der Zeile <code>line</code> vorkommt: Wenn ja, wird die Zeile ausgegeben.
+
+= Programm in der Entwicklungsumgebung starten =
+* Menü <code>Run</code> - <code>Edit configuration</code> klicken
+* Es geht eine Dialogbox auf: Oben links auf das <code>+</code> klicken
+* In der Liste <code>Dart Command Line App</code>
+* Name: <code>dsuche</code>
+* Dart file: Hier auf das Ordnersymbol in dem Textfeld klicken, dort Ordner <code>dsuche</code> aufklappen, im Unterordner <code>bin</code> die Datei <code>dsuche.dart</code> anklicken.
+* Program arguments:
+** Windows: <code>https?:// c:\dev\links.txt</code>
+** Linux: <code>https?:// ~/dev/links.txt</code>
+* Button <code>Ok</code>
+* Im Entwicklungsordner (Windows: c:\dev, Linux: ~/dev/) eine Datei links.html anlegen:
+<pre>Dies ist eine Testdatei
+Suchen geht mit https://google.com
+Spezialwissen findet sich auf http://wikipedia.de
+Hab Spaß mit Programmieren.
+</pre>
+* Programm laufen lassen: In der oberen Toolbar gibt es einen grünen <code>Pfeil rechts</code> (grünes Dreick): Draufklicken
+* Das Programm wird ausgeführt
+* Im unteren Bereich gibt es folgende Ausgabe:
+<pre>
+dart dsuche.dart https?:// ...
+Suchen geht mit https://google.com
+Spezialwissen findet sich auf http://wikipedia.de
+
+Process finished with exit code 0
+</pre>
+* Unser Programm gibt also wie gewünscht von den existierenden 4 Zeilen aus <code>links.txt</code> genau die zwei aus, die einen Link (http:// oder https://) enthalten
+
+= Programm compilieren =
+== Linux ==
+* Terminal öffnen
+<pre>gdev dsuche
+dcompile dsuche
+</code>
+Danach gibt es die Datei <code>/usr/local/bin/dsuche</code>.
+Dieses Programm kann in der Eingabeaufforderung gestartet werden.
+<pre>gdev
+dsuche https?:// links.txt
+</pre>
+
+== Windows ==
+* Eingabeaufforderung starten
+* <code>gdev dsuche</code>
+* <code>dcompile dsuche</code>
+Danach gibt es die Datei <code>c:\dev\bin\dsuche.exe</code>
+Dieses Programm kann in der Eingabeaufforderung gestartet werden.
+<pre>gdev
+dsuche https?:// links.txt
+</pre>
+
+= Fazit =
+Mit 16 Zeilen Dart-Code wurde ein nützliches Programm erstellt, das mit dem Windows-Programm <code>find</code> konkurieren kann: Es findet einen regulären Ausdruck, was viel mächtiger ist als die primitive Stringsuche von <code>find</code>
+
+= Aufgabe =
+Modifiziere den Programmcode so, dass bei "gefundenen Zeilen" am Anfang die Zeilennummer vorangestellt wird, das also die Ausgabe in unserem Beispiel lautet:
+<pre>
+2: Suchen geht mit https://google.com
+3: Spezialwissen findet sich auf http://wikipedia.de
+</pre>
