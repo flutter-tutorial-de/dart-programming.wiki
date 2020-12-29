@@ -87,12 +87,16 @@ void main(){
 * Diese Art von Funktion wird '''namenlose Funktion''' oder '''Lambda-Funktion''' genannt.
 * Wir können eine Lambda-Funktion auch in einer Variablen speichern:
 <pre>final filterHallo = (String line) => line.startsWith('Hallo');
+final gefunden = filterHallo('Text mit "Hallo"');
 </pre>
+* Da die Variable <code>filterHallo</code> eine Funktion als Wert hat, können wir diese Funktion mit <code>filterHallo('Text mit "Hallo"')</code> aufrufen, das Ergebnis ist ein Wahrheitswert, hier <code>true</code>.
 
 = Anwendung in Containern =
-Die Containerklassen <code>List</code>, <code>Map</code> und <code>Set</code> machen ausführlich Gebrauch von Funktion als Parametern.
+Die Containerklassen <code>List</code>, <code>Map</code> und <code>Set</code> machen ausführlich Gebrauch von "Funktion als Parameter".
 
 == List ==
+* [https://api.dart.dev/stable/2.7.0/dart-core/List-class.html Komplette Beschreibung der Klasse <code>List</code>]
+
 === Einfach verständliche Methoden ===
 Ausführbar in [https://dartpad.dev dartpad.dev]:
 <pre>void say(String prefix, List<String> list){
@@ -116,7 +120,7 @@ void main(){
   print("Letzte Zeile mit ungerader Wortzahl: " + list.lastWhere((String line) => line.split(' ').length % 2 == 1, orElse: () => '<nicht gefunden>'));
 }
 </pre>
-* <code>list.forEach(print)</code> Die Methode <code>forEach</code> führt die Callbackfunktion für jedes Element aus. In diesem Fall wird <code>print()</code> als Callbackfunktion genutzt.
+* <code>list.forEach(print)</code> Die Methode <code>forEach</code> führt die Callbackfunktion für jedes Element aus. In diesem Fall wird <code>print()</code> als Callbackfunktion genutzt. Das passt, da <code>print()</code> als Parameter einen String erwartet.
 * <code>filterAU = (String line) => line.contains('a') && line.contains('u');</code> Wir definieren eine Filterfunktion als Variable namens <code>filterAU</code>, da dieser Filter dann zweimal gebraucht wird. Die Funktion Hat den Parameter <code>line</code> und liefert den Wert <code>true</code> genau dann, wenn in <code>line</code> sowohl 'a' als auch 'u' vorkommen.
 * <code> + (1 + list.indexWhere(filterAU)).toString()</code> Die Methode <code>indexWhere()</code> liefert den ersten Index der Liste, bei der die Testfunktion (hier <code>filterAU</code>) den Wert <code>true</code> liefert. Auf diesen Index wird 1 addiert da wir die Zeilennummern bei 1 und nicht bei 0 beginnen lassen. Diese Zeilennummer wird dann mit der Methode <code>toString()</code> in einen String gewandelt, der an den String <code>Erste Zeile mit gerader Wortzahl: </code> angehängt werden kann.
 * <code>lastIndexWhere()</code> funktioniert wie <code>indexWhere()</code>, nur dass der letzte Index zurückgeliefert wird.
@@ -139,4 +143,52 @@ Hinweis: Bei den Methoden <code>firstWhere</code> und <code>lastWhere</code> mus
 * Die Parameter der Callbackfunktion <code>(String s1, String s2)</code> sind also zwei Elemente der Liste.
 * Die Callbackfunktion liefert 0 zurück, wenn die Elemente gleich sind, liefert einen negativen Wert, wenn <code>s1</code> kleiner als <code>s2</code> ist und einen positiven Wert, wenn <code>s1</code> größer als <code>s2</code> ist.
 * In unserem Beispiel zerlegen wir das Element <code>s1</code> mittels <code>split(' ')</code> in eine Liste von Wörtern, die Methode <code>last()</code> liefert das letzte Element der Liste. Diesen String vergleichen wir mit der Methode <code>compareTo()</code> mit dem letzten Wort des zweiten Elements <code>s2</code>. <code>compareTo()</code> liefert genau die geforderten Werte ab, <code>0</code> für Gleichheit, einen negativen Wert für kleinere und einen positiven Wert für einen größeren Vergleichswert.
+
+=== Eine Liste aus einer anderen generieren: <code>map()</code> ===
+Oft wollen wir aus einem Feld ein anderes generieren: Beispielsweise haben wir eine Liste von Personen und wollen eine Liste, die genau die Namen der Personen enthält:
+<pre>class Person {
+  final String name;
+  final int year;
+  Person(this.name, this.year);
+}
+void main(){
+  final persons = [ Person('Huber', 1970), Person('Mayer', 2004), Person('Miller', 1990)];
+  final names = persons.map((element) => element.name);
+  print('Namen: ' + names.join(' '));
+}
+</pre>
+
+=== Alle Elememente zusammenfassen: <code>fold()</code> und <code>reduce()</code> ===
+* Die Methode <code>fold()</code> ruft für jedes Element die Callbackfunktion <code>combine()</code> auf.
+* <code>combine()</code> hat zwei Parameter, den vorher berechneten Wert <code>previous</code> und das aktuelle Listenelement <code>element</code>.
+* <code>combine()</code> liefert den daraus berechneten neuen Wert zurück.
+* Der erste Aufruf von <code>combine()</code> beginnt mit dem ersten Parameter von <code>fold()</code>
+<pre>class Person {
+  final String name;
+  final int year;
+  Person(this.name, this.year);
+}
+void main(){
+  final persons = [ Person('Huber', 1970), Person('Mayer', 2004), Person('Miller', 1990)];
+  final sumYears = persons.fold(0, (int previous, Person element) => previous + person.year);
+  print('Durchschnittsgeburtsjahr: ${sumYears ~/ persons.length}');
+}
+</pre>
+* <code>persons.fold(0, (int previous, Person person) => previous + person.year)</code> Der Anfangswert der Berechnung ist <code>0</code> (der erste Parameter von <code>fold()</code>.
+* Jeder weitere Wert wird aus dem Vorgängerwert <code>previous</code> und dem Geburtsjahr der aktuellen Person berechnet, nämlich der Summe.
+* <code>sumYears ~/ persons.length</code> Der Durchschnitt berechnet sich aus der Summe dividiert durch die Anzahl, der Listenlänge. Hinweis:  <code>~/</code> ist Ganzzahldivision
+
+Die Methode <code>reduce()</code> ist ähnlich, nur dass die Datentypen von <code>previous</code> und <code>element</code> gleich sind, nämlich dem Datentyp eines Listenelements.
+* <code>reduce()</code> benötigt mindestens ein Element in der Liste.
+* <code>reduce(f)</code> ist eine Abkürzung von <code>list.skip(1).fold(list.first, f)</code>
+* <code>reduce()</code> ist viel eingeschränkter als <code>fold()</code>
+<pre>
+void main(){
+  final data = [ -9, 22, 3, 44, 0 ];
+  final sum = data.reduce((int previous, int element) => previous + element);
+  print('Summe: $sum');
+}
+</pre>
+Anmerkung: Die Quadratsumme kann mit <code>reduce()</code> nicht berechnet werden, da der erste Wert dann nicht quadriert wird.
+
 
