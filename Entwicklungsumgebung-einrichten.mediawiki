@@ -18,7 +18,7 @@ else
   cat >$FN <<'EOS'
 #! /bin/bash
 if [ $(expr $PATH : ".*/usr/local/bin") = 0 ] ; then
-        export PATH=$PATH:/usr/local/bin
+        export PATH=$PATH:/usr/local/bin:~/dart-sdk/bin
 fi
 if [ $(expr $PATH : ".*$HOME/dev/bin") = 0 ] ; then
         export PATH=$PATH:$HOME/dev/bin
@@ -91,11 +91,11 @@ cd %1
 === Kommandozeile ===
 * Entweder nur für den aktuellen Benutzer:
 ** Eingabeaufforderung starten: Windows-Symbol rechts unten, <code>eingabe<code> eintippen, Symbol <code>Eingabeaufforderung</code> doppelklicken
-<pre>setx PATH "c:\dev\bin;%PATH%"
+<pre>setx PATH "c:\dev\bin;%PATH%;c:\dart-sdk\bin"
 </pre>
 * oder für alle  Benutzer:
 ** Eingabeaufforderung als Administrator starten: Windows-Symbol rechts unten, <code>eingabe<code> eintippen, Symbol <code>Eingabeaufforderung</code> mit '''rechter''' Maustaste anklicken: Im Menü "Als Administrator starten" anklicken
-<pre>setx /M PATH "c:\dev\bin;%PATH%"
+<pre>setx /M PATH "c:\dev\bin;%PATH%;c:\dart-sdk\bin"
 </pre>
 
 === Interaktiv ===
@@ -110,6 +110,8 @@ cd %1
 * Rechte Spalte: <code>Neu</code>
 * <code>c:\dev\bin</code> eintragen
 * Solange rechts auf <code>Nach oben</code> klicken, bis der Eintrag ganz oben steht.
+* Rechte Spalte: <code>Neu</code>
+* <code>c:\dart-sdk\bin</code> eintragen
 * <code>OK</code>
 * <code>OK</code>
 * <code>OK</code>
