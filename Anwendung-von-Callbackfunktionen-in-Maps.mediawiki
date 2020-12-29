@@ -50,7 +50,7 @@ void main(){
   }
   say('Complete', scores);
 }
-</code>
+</pre>
 * Die Orginalliste hat drei Einträge.
 * <code>for (var user in ['Adam', 'Bob', 'Charly', 'Dave', 'Eve'])</code> Hier tauchen zwei zusätzliche Benutzer auf: 'Adam' und 'Dave'.
 * <code>scores.putIfAbsent(user, () => 0)</code> Für die zusätzlichen Benutzer, wenn also der Schlüssel noch nicht existiert,  werden neue Einträge generiert, mit dem <code>user</code> als Schlüssel und dem Wert 0.
