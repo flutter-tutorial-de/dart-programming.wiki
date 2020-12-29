@@ -37,7 +37,7 @@ Hinweis: Der Datentyp einer Funktion ist <code>Function</code>
 </pre>
 Wir definieren dann die eigentlichen Filterfunktionen, die nur den Vergleich durchführen:
 <pre>bool filterHallo(String line) => line.startsWith('Hallo');
-bool filterKuss(String string, String line) => line.endswith('Kuss');
+bool filterKuss(String line) => line.endswith('Kuss');
 </pre>
 * <code>filterHallo()</code> liefert genau dann <code>true</code> zurück, wenn <code>line</code> mit <code>Hallo</code> anfängt, sonst <code>false</code>
 * <code>filterEndsWith()</code> liefert genau dann <code>true</code> zurück, wenn <code>line</code> mit <code>Kuss</code> aufhört, sonst <code>false</code>
@@ -89,4 +89,54 @@ void main(){
 <pre>final filterHallo = (String line) => line.startsWith('Hallo');
 </pre>
 
+= Anwendung in Containern =
+Die Containerklassen <code>List</code>, <code>Map</code> und <code>Set</code> machen ausführlich Gebrauch von Funktion als Parametern.
+
+== List ==
+=== Einfach verständliche Methoden ===
+Ausführbar in [https://dartpad.dev dartpad.dev]:
+<pre>void say(String prefix, List<String> list){
+  print("= $prefix:");
+  print(list.join('\n'));
+}
+void main(){
+  final list = ["Dunkel war's", 'der Mond schien helle', 'als ein Auto blitzeschnelle', 'langsam um die runde Ecke fuhr'];
+  print('= Das ganze Gedicht:');
+  list.forEach(print);
+  final filterAU = (String line) => line.contains('a') && line.contains('u');
+  print('"a" und "u" kommen zuerst vor in Zeile ' + (1 + list.indexWhere(filterAU)).toString());
+  print('"a" und "u" kommen zuletzt vor in Zeile ' + (1 +   list.lastIndexWhere(filterAU)).toString());
+  var list2 = list.toList();
+  list2.removeWhere((line) => line.contains('z'));
+  say('Ohne "z"', list2);
+  list2 = list.toList();
+  list2.retainWhere((line) => line.length > 25);
+  say('Länger als 25 Zeichen', list2);
+  print("Erste Zeile mit gerader Wortzahl: " + list.firstWhere((String line) => line.split(' ').length % 2 == 0));
+  print("Letzte Zeile mit ungerader Wortzahl: " + list.lastWhere((String line) => line.split(' ').length % 2 == 1, orElse: () => '<nicht gefunden>'));
+}
+</pre>
+* <code>list.forEach(print)</code> Die Methode <code>forEach</code> führt die Callbackfunktion für jedes Element aus. In diesem Fall wird <code>print()</code> als Callbackfunktion genutzt.
+* <code>filterAU = (String line) => line.contains('a') && line.contains('u');</code> Wir definieren eine Filterfunktion als Variable namens <code>filterAU</code>, da dieser Filter dann zweimal gebraucht wird. Die Funktion Hat den Parameter <code>line</code> und liefert den Wert <code>true</code> genau dann, wenn in <code>line</code> sowohl 'a' als auch 'u' vorkommen.
+* <code> + (1 + list.indexWhere(filterAU)).toString()</code> Die Methode <code>indexWhere()</code> liefert den ersten Index der Liste, bei der die Testfunktion (hier <code>filterAU</code>) den Wert <code>true</code> liefert. Auf diesen Index wird 1 addiert da wir die Zeilennummern bei 1 und nicht bei 0 beginnen lassen. Diese Zeilennummer wird dann mit der Methode <code>toString()</code> in einen String gewandelt, der an den String <code>Erste Zeile mit gerader Wortzahl: </code> angehängt werden kann.
+* <code>lastIndexWhere()</code> funktioniert wie <code>indexWhere()</code>, nur dass der letzte Index zurückgeliefert wird.
+* <code>var list2 = list.toList();</code> Hier erstellen wir eine Kopie namens <code>list2</code> der Liste <code>list</code>. Das ist nötig, weil wir den Wert von <code>list</code> nicht ändern wollen (und auch nicht können, da '''final''').
+* <code>list2.removeWhere((line) => line.contains('z'));</code> Die Methode <code>removeWhere()</code> löscht alle Elemente, bei der die Testfunktion <code>true</code> liefert.
+* <code>list2.retainWhere((line) => line.length > 25);;</code> Die Methode <code>retainsWhere()</code> lässt alle Elemente, bei der die Testfunktion <code>true</code> liefert, alle anderen Elemente werden gelöscht.
+* <code>list.firstWhere((String line) => line.split(' ').length % 2 == 0)</code> Die Methode <code>firstWhere</code> liefert das erste Element, für die die Testfunktion <code>true</code> abliefert. Unsere Testfunktion teilt <code>line</code> mittels <code>split(' ')</code> in ein Liste von Wörtern auf, deren Anzahl dann mit der Länge der Liste mittels Attribut <code>length</code> auf "gerade" geprüft wird, mathematisch ob der Rest module 2 gleich der Zahl 0 ist.
+* <code>list.lastWhere((String line) => line.split(' ').length % 2 == 1, orElse: () => '<nicht gefunden>')</code> Die Methode <code>firstWhere</code> liefert das letzte Element, für die die Testfunktion <code>true</code> abliefert. Unsere Testfunktion teilt <code>line</code> mittels <code>split(' ')</code> in ein Liste von Wörtern auf, deren Anzahl dann mit der Länge der Liste mittels Attribut <code>length</code> auf "ungerade" geprüft wird, mathematisch ob der Rest module 2 gleich der Zahl 1 ist. Es wird noch der benannte Parameter <code>orElse</code> benutzt. Der kommt zum Tragen, wenn kein Element gefunden wird. Die Callbackfunktion <code>orElse</code> hat keinen Parameter und muss einen String zurückliefern, in unserem Beispiel <code><nicht gefunden</code>
+Hinweis: Bei den Methoden <code>firstWhere</code> und <code>lastWhere</code> muss sichergestellt sein, dass die Callbackfunktion mindestens einmal <code>true</code> liefert. Wenn nicht, muss die benannte Callbackfunktion <code>orElse</code> angegeben werden.
+
+=== Sortieren ===
+<pre>void main(){
+  final list = ["Dunkel war's", 'der Mond schien helle', 'als ein Auto blitzeschnelle', 'langsam um die runde Ecke fuhr'];
+  list.sort((String s1, String s2) => s1.split(' ').last.compareTo(s2.split(' ').last));
+  print('= Sortiert nach letztem Wort', list.join('\n');
+}
+</pre>
+* <code>list.sort((String s1, String s2) => s1.split(' ').last.compareTo(s2.split(' ').last));</code> Damit sortieren wir die Liste <code>list</code>.
+* Bei der Sortierung finden Vergleiche von jeweils zwei Elementen der Liste statt. Die Callbackfunktion erledigt genau diesen Vergleich.
+* Die Parameter der Callbackfunktion <code>(String s1, String s2)</code> sind also zwei Elemente der Liste.
+* Die Callbackfunktion liefert 0 zurück, wenn die Elemente gleich sind, liefert einen negativen Wert, wenn <code>s1</code> kleiner als <code>s2</code> ist und einen positiven Wert, wenn <code>s1</code> größer als <code>s2</code> ist.
+* In unserem Beispiel zerlegen wir das Element <code>s1</code> mittels <code>split(' ')</code> in eine Liste von Wörtern, die Methode <code>last()</code> liefert das letzte Element der Liste. Diesen String vergleichen wir mit der Methode <code>compareTo()</code> mit dem letzten Wort des zweiten Elements <code>s2</code>. <code>compareTo()</code> liefert genau die geforderten Werte ab, <code>0</code> für Gleichheit, einen negativen Wert für kleinere und einen positiven Wert für einen größeren Vergleichswert.
 
