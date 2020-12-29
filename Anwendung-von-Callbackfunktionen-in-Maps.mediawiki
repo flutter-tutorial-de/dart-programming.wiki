@@ -1,0 +1,57 @@
+= Links =
+* [[Callbackfunktion]]
+* [https://api.dart.dev/stable/2.7.0/dart-core/Map-class.html Komplette Beschreibung der Klasse <code>Map</code>]
+
+= Einfach verständliche Methoden =
+Ausführbar in [https://dartpad.dev dartpad.dev]:
+<pre>void say(String prefix, Map map){
+  print(map.keys.fold('= $prefix:', (prev, element) => '$prev\n $element: ${map[element]}'));
+}
+void main(){
+ final map = <String, String>{ 'Deutschland' : 'Berlin', 'Italien': 'Rom', 'Österreich': 'Wien' };
+ say('Land und Hauptstadt', map);
+ map.forEach((key, value) => print('Die Hauptstadt von $key ist $value.'));
+ map.removeWhere((key, value) => value.contains('e'));
+ say('Ohne Hauptstädte mit "e"', map);
+}
+</pre>
+* <code>map.keys.fold('= $prefix:', (prev, element) => '$prev\n $element: ${map[element]}')</code>
+** <code>map.keys</code> liefert eine Liste mit allen Schlüsseln.
+** Diese Schlüssel werden mit der Methode <code>fold</code> ausgewertet: Es wird ein String zusammengesetzt, der alle Schlüssel-Wert-Paare als String zusammensetzt.
+** Dieser String wird ausgegeben
+* <code>map.forEach((key, value) => print('Die Hauptstadt von $key ist $value.'));</code> Es werden alle Schlüssel-Wert-Paare in einer Schleife mit der Callbackfunktion behandelt, die den Satz <code>Die Hauptstadt von $key ist $value.</code> ausgibt.
+* Die Methode <code>removeWhere()</code> löscht alle Elemente, für die die Callbackfunktion den Wert <code>true</code> zurückgibt. Die Callbackfunktion hat als Parameter den Schlüssel und den Wert des aktuellen Map-Eintrags.
+
+= Aus einer Map eine andere Map erzeugen: <code>map()</code> =
+<pre>void say(String prefix, Map map){
+  print(map.keys.fold('= $prefix:', (prev, element) => '$prev\n $element: ${map[element]}'));
+}
+void main(){
+ final map = <String, String>{ 'Deutschland' : 'Berlin', 'Italien': 'Rom', 'Österreich': 'Wien' };
+ final map2 = <String, String>{ 'Deutschland' : 'deutsch', 'Italien': 'italienisch', 'Österreich': 'deutsch' };
+ say('Land und Hauptstadt', map);
+ say('Land und Sprache', map2);
+ final map3 = map.map((key, value) => MapEntry(map[key], map2[key]));
+ say('Hauptstadt und Sprache', map3);
+}
+</pre>
+* Aus den zwei Maps <code>map</code> und <code>map2</code> wird eine neue Map <code>map3</code> erzeugt:
+* <code>map.map()</code> ruft die Callbackfunktion für jedes Schlüssel-Wert-Paar auf. Diese Callbackfunktion baut aus dem Wert von <code>map</code> und dem Wert von <code>map2</code> ein neues Schlüssel-Wert-Paar für <code>map3</code>.
+
+= Eine Map ergänzen: <code>putIfAbsent()</code> =
+<pre>void say(String prefix, Map map){
+  print(map.keys.fold('= $prefix:', (prev, element) => '$prev\n $element: ${map[element]}'));
+}
+void main(){
+  final scores = <String, int>{ 'Bob': 30, 'Charly': 40, 'Eve': 22};
+  say('Incomplete', scores);
+  for (var user in ['Adam', 'Bob', 'Charly', 'Dave', 'Eve']){
+    scores.putIfAbsent(user, () => 0);
+  }
+  say('Complete', scores);
+}
+</code>
+* Die Orginalliste hat drei Einträge.
+* <code>for (var user in ['Adam', 'Bob', 'Charly', 'Dave', 'Eve'])</code> Hier tauchen zwei zusätzliche Benutzer auf: 'Adam' und 'Dave'.
+* <code>scores.putIfAbsent(user, () => 0)</code> Für die zusätzlichen Benutzer, wenn also der Schlüssel noch nicht existiert,  werden neue Einträge generiert, mit dem <code>user</code> als Schlüssel und dem Wert 0.
+
