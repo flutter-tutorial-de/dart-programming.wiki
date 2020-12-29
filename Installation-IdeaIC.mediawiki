@@ -1,7 +1,3 @@
-= Links =
-
-* [[IdeaIC konfigurieren]]
-
 = Einleitung =
 Glossar: '''IDE''': integrated development environment, integrierte Entwicklungsumgebung
 
@@ -20,7 +16,7 @@ nächsten Tutorial, das mit AndroidStudio arbeitet,  genutzt werden.
 
 Empfehlung: mindestens 10 GByte
 
-= Dart-SDK installieren =
+== Dart-SDK installieren ==
 <pre>sudo -s
 apt-get update
 apt-get install apt-transport-https
@@ -63,3 +59,12 @@ Empfehlung: mindestens 3 GByte
 * Datei ausführen
 
 * Verknüpfung auf c:\Programme/JetBrains/IntelliJ IDEA Community Edition *\idea.exe erstellen
+
+= Konfiguration IdeaIC =
+* IdeaIC öffnen
+* Menü <code>File</code> - <code>Settings</code>
+* linke Spalte: <code>Plugins</code>
+* Oben <code>Marketplace</code> anklicken
+* In Eingabezeile oben (mit der Lupe): <code>Dart</code>
+* Im erste Eintrag <code>Dart</code> von <code>JetBrains</code>: auf <code>Install</code> klicken
+* <code>OK</code> anklicken. Wenn Neustart der IDE angefordert, dies mit <code>OK</code> erlauben.
