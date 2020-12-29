@@ -13,6 +13,7 @@ Die vorgestellten Programme sind Kommandozeilenprogramme, haben also keine grafi
 = Inhalt =
 
 * [[Installation IdeaIC]]
+* [[Einrichten Entwicklungsumgebung]]
 * [[Textsuche in einer Datei]]
 * [[Textsuche im Dateibaum]]
 
