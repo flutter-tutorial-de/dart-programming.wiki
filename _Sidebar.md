@@ -1,2 +1,2 @@
 * [[Installation IdeaIC]]
-* [[Konfiguration IdeaIC]]
+* [[Entwicklungsumgebung einrichten]]
