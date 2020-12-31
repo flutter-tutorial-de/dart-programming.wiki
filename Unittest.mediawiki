@@ -57,6 +57,9 @@ Dazu bauen wir einen Unittest:
 import 'scanner.dart';
 void main(){
   group('typeOf()', (){
+    test('typeOf-null', (){
+      expect(typeOf(null), equals(DataType.undef));
+    )};
     test('typeOf-bool', (){
       expect(typeOf('true'), equals(DataType.bool));
       expect(typeOf('false'), equals(DataType.bool));
@@ -81,7 +84,6 @@ void main(){
       expect(typeOf('0, 4'), equals(DataType.string));
       expect(typeOf('True!'), equals(DataType.string));
       expect(typeOf(''), equals(DataType.string));
-      expect(typeOf(null), equals(DataType.string));
     });
   });
 }
@@ -103,4 +105,38 @@ void main(){
 *** <code>isPositiv</code> der Wert darf nicht negativ oder 0 sein
 *** <code>startsWith()</code> der Wert muss mit dem erwarteten Wert beginnen
 *** [https://pub.dev/documentation/matcher/latest/matcher/matcher-library.html Dokumentation]
+Vorgehensweise:
+* Erkenne: die Schnittstelle der Funktion ist der Parameter <code>string</code> und der Rückgabewert.
+* Klassifiziere die Schnittstelle in Teilbereiche:
+** Es gibt genau 6 verschieden Rückgabewerte
+** Es muss also mindestens 6 Tests geben
+** Für den Rückgabewert <code>DataType.undef</code> gibt es nur eine Eingabemöglichkeit, die formulieren wir im ersten Test.
+** Für den Rückgabewert <code>DataType.bool</code> gibt es mehr Möglichkeiten, mal mindestens zwei (für 'true' und 'false'). Allerdings soll die Groß-/Kleinschreibung keine Rolle spielen, also testen wir auch diese Variation.
+** Für den Rückgabewert <code>DataType.int</code> fallen mir 4 Eingabemöglichkeiten ein: Zahl, Zahl mit Vorzeichen, die 0.
+** Gibt es Schwellwerte für einen Parameter, dann sollte ein Wert darunter, der Schwellwert selber und ein Wert darüber getestet werden.
+
+Wir stellen fest: die Funktionalität von <code>typeOf()</code> reicht nicht: Es sollen auch hexadezimale Werte verarbeitet werden.
+
+Der Programmcode wird abgeändert:
+<pre>
+...
+ } else if (int.tryParse(string) != null 
+     || string.startsWith('0x') && int.tryParse(string.substring(2), radix: 16) != null) {
+</pre>
+Im Unittest ergänzen wir die neue Situation:
+<pre>...
+    test('typeOf-int-hex', (){
+      expect(typeOf('0x123'), equals(DataType.int));
+    });
+...
+</pre>
+Beim Schreiben des Tests fällt mir auf: Vorzeichen werden hier nicht berücksichtigt. Ich durchdenke die Situation eines Parsers
+und stelle fest, dass das Vorzeichen als Operator aufgefasst und damit an anderer Stelle berücksichtigt wird. 
+Ich ergänze das in der Dokumentation und freue mich, dass die Fokusierung auf Testsituationen Klarheit in der Architektur gebracht hat.
+
+= Fazit =
+Unittests sind wichtig und auf lange Sicht zeitsparend. 
+Ziel sollte es sein, jede kleine Einheit mit solchen Tests abzudecken.
+
+Das Schreiben eines Tests mit "Abklopfen" der Möglichkeiten der Schnittstelle bringt oft Schwachstellen im Algorithmus oder der Implementierung zum Vorschein.
 
