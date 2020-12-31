@@ -5,9 +5,7 @@ Programme enthalten Fehler, sobald sie aus mehr als wenige Zeilen enthalten.
 Das kommt daher, weil Software im Wesentlichen aus Verzeigungen besteht. Jede Verzweigung verdoppelt die Anzahl der Zustände, die das Programm haben kann. Bei 10 Verzweigungen sind das 1024 Zustände, bei 20 Verzweigungen 1048576, also rund eine Million.
 
 Kein Mensch kann ein Million Zustände überblicken: Wenn jeder Zustand mit 35 Sekunden im Kopf auf Richtigkeit geprüft wird, 
-dauert das Überdenken einer Million Zustände ein Jahr mit 24 Stunden pro Tag, von der Fähigkeit, jeden Zustand überhaupt wahrzunehmen
-mal ganz abgesechen. Zwar hat ein guter Programmierer die Richtigkeit von - sagen wir mal - 90% der Zustände im Blick,
-Fehlerfreiheit erfordern aber 100.0 %.
+dauert das Überdenken einer Million Zustände ein Jahr mit 24 Stunden pro Tag. Zwar hat ein guter Programmierer die Richtigkeit von - sagen wir mal - 90% der Zustände im Blick, Fehlerfreiheit erfordern aber 100.0 %.
 
 Also was tun: Wir legen Tests von den kleinsten Einheiten eines Programms an, die sich sinnvoll testen lassen. Ein solcher Test heißt
 '''Unittest'''. In einem solchen Unittest versuchen wir, alle Zustände einer "kleinen" Einheit auf Richtigkeit zu überprüfen.
@@ -110,6 +108,7 @@ void main(){
 *** <code>isNot(equals(expected))</code> Ungleichheit prüfen, genauer eine Boolsche Negierung der Bedingung im Argument.
 *** <code>startsWith()</code> der Wert muss mit dem erwarteten Wert beginnen
 *** [https://pub.dev/documentation/matcher/latest/matcher/matcher-library.html Dokumentation]
+* <code>expect(typeOf(' true'), isNot(DataType.bool));</code> Wir testen nicht das Eintreten eines Zustands, sondern auch "Fehleingaben": Ein  Boolscher Wert liegt nicht vor, wenn zusätzliche Zeichen vor oder nach dem Schlüsselwort liegen.
 '''Hinweis''':  die Funktion <code>equals()</code> kann weggelassen werden, genauer mit dem Argument ersetzt werden:
 <pre>expect(2 ~/ 3, equals(0));
 </pre>
@@ -125,7 +124,9 @@ Vorgehensweise:
 ** Für den Rückgabewert <code>DataType.bool</code> gibt es mehr Möglichkeiten, mal mindestens zwei (für 'true' und 'false'). Allerdings soll die Groß-/Kleinschreibung keine Rolle spielen, also testen wir auch diese Variation.
 ** Für den Rückgabewert <code>DataType.int</code> fallen mir 4 Eingabemöglichkeiten ein: Zahl, Zahl mit Vorzeichen, die 0.
 ** Gibt es Schwellwerte für einen Parameter, dann sollte ein Wert darunter, der Schwellwert selber und ein Wert darüber getestet werden.
+** Grenzwerte prüfen: Bei einem Parameter mit Datentyp <code>String</code> sollte immer geprüft werden: Was passiert mit einem Leerstring, was mit dem Wert <code>null</code>.
 
+== Beispiel Schnittstellenänderung ==
 Wir stellen fest: die Funktionalität von <code>typeOf()</code> reicht nicht: Es sollen auch hexadezimale Werte verarbeitet werden.
 
 Der Programmcode wird abgeändert:
@@ -138,6 +139,10 @@ Im Unittest ergänzen wir die neue Situation:
 <pre>...
     test('typeOf-int-hex', (){
       expect(typeOf('0x123'), equals(DataType.int));
+      expect(typeOf('0xabcdef'), equals(DataType.int));
+      expect(typeOf('0xABCDEF012'), equals(DataType.int));
+      expect(typeOf('0xg'), isNot(DataType.int));
+      expect(typeOf('0x'), isNot(DataType.int));
     });
 ...
 </pre>
@@ -149,5 +154,5 @@ Ich ergänze das in der Dokumentation und freue mich, dass die Fokusierung auf T
 Unittests sind wichtig und auf lange Sicht zeitsparend. 
 Ziel sollte es sein, jede kleine Einheit mit solchen Tests abzudecken.
 
-Das Schreiben eines Tests mit "Abklopfen" der Möglichkeiten der Schnittstelle bringt oft Schwachstellen im Algorithmus oder der Implementierung zum Vorschein.
+Das Schreiben eines Tests mit "Abklopfen" der Möglichkeiten der Schnittstelle bringt oft Schwachstellen im Algorithmus oder in der Implementierung zum Vorschein.
 
