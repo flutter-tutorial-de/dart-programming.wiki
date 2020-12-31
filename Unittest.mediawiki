@@ -67,6 +67,8 @@ void main(){
       expect(typeOf('false'), equals(DataType.bool));
       expect(typeOf('True'), equals(DataType.bool));
       expect(typeOf('FALSE'), equals(DataType.bool));
+      expect(typeOf(' true'), isNot(DataType.bool));
+      expect(typeOf('true!'), isNot(DataType.bool));
     });
     test('typeOf-int', (){
       expect(typeOf('10'), equals(DataType.int));
@@ -105,8 +107,15 @@ void main(){
 *** <code>equals()</code> der Wert muss gleich sein
 *** <code>isNull</code> der Wert muss <code>null</code> sein
 *** <code>isPositiv</code> der Wert darf nicht negativ oder 0 sein
+*** <code>isNot(equals(expected))</code> Ungleichheit prüfen, genauer eine Boolsche Negierung der Bedingung im Argument.
 *** <code>startsWith()</code> der Wert muss mit dem erwarteten Wert beginnen
 *** [https://pub.dev/documentation/matcher/latest/matcher/matcher-library.html Dokumentation]
+'''Hinweis''':  die Funktion <code>equals()</code> kann weggelassen werden, genauer mit dem Argument ersetzt werden:
+<pre>expect(2 ~/ 3, equals(0));
+</pre>
+ist das gleiche wie
+<pre>expect(2 ~/ 3, 0);
+</pre>
 Vorgehensweise:
 * Erkenne: die Schnittstelle der Funktion ist der Parameter <code>string</code> und der Rückgabewert.
 * Klassifiziere die Schnittstelle in Teilbereiche:
