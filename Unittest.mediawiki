@@ -4,7 +4,9 @@ Programme enthalten Fehler, sobald sie aus mehr als wenige Zeilen enthalten.
 
 Das kommt daher, weil Software im Wesentlichen aus Verzeigungen besteht. Jede Verzweigung verdoppelt die Anzahl der Zustände, die das Programm haben kann. Bei 10 Verzweigungen sind das 1024 Zustände, bei 20 Verzweigungen 1048576, also rund eine Million.
 
-Kein Mensch kann ein Million Zustände überblicken: Wenn jeder Zustand mit 35 Sekunden auf Richtigkeit geprüft wird, dauern eine Million Tests ein Jahr mit 24 Stunden pro Tag. Zwar hat ein guter Programmierer die Richtigkeit von - sagen wir mal - 90% der Zustände im Blick,
+Kein Mensch kann ein Million Zustände überblicken: Wenn jeder Zustand mit 35 Sekunden im Kopf auf Richtigkeit geprüft wird, 
+dauert das Überdenken einer Million Zustände ein Jahr mit 24 Stunden pro Tag, von der Fähigkeit, jeden Zustand überhaupt wahrzunehmen
+mal ganz abgesechen. Zwar hat ein guter Programmierer die Richtigkeit von - sagen wir mal - 90% der Zustände im Blick,
 Fehlerfreiheit erfordern aber 100.0 %.
 
 Also was tun: Wir legen Tests von den kleinsten Einheiten eines Programms an, die sich sinnvoll testen lassen. Ein solcher Test heißt
