@@ -1,0 +1,118 @@
+= Link =
+* [[Projekt dgrep]]
+
+= Zielsetzung =
+Die Datei search_engine_test.dart enthält die Unittests der [[Datei search_engine.dart]].
+
+Für jede Funktion aus search_engine.dart existiert mindestens ein Test.
+
+= Import =
+<pre>
+import 'dart:io';
+import 'package:dgrep/helper.dart';
+import 'package:dgrep/search_engine.dart';
+import 'package:path/path.dart';
+import 'package:test/test.dart';
+</pre>
+* <code>import 'package:dgrep/search_engine.dart';</code> Damit kennt der Compiler die Definitionen aus search_engine.dart.
+* Die anderen Importe betreffen das interne Paket <code>dart:io</code> und die externen Pakete <code>args</code>, <code>test</code> und <code>path</code>.
+
+= Die Funktion init() =
+Unser Unittest braucht Daten, genauer Dateien, die dann durchsucht werden können.
+Diese Dateien werden in der Funktion <code>init()</code> erzeugt.
+<pre>String init() {
+  final base = join(Directory.systemTemp.path, 'dgrep');
+  writeString(join(base, 'text1.txt'), string: '''Eine Zeile ohne Zahl.
+3 Chinesen mit dem Kontrabass.
+Blub
+''');
+  writeString(join(base, 'text1.data'), string: '333');
+  final file2 = join(base, 'dir1', 'text2.txt');
+  writeString(file2, string: 'Teil2\nder Rest steht:\nIn Zeile 3, TEIL 3');
+  final file3 = join(base, 'dir1', 'text3.text');
+  writeString(file3, string: '''nix1
+nix2
+toll3
+nix4
+toll5
+nix6
+nix7
+nix8
+toll9
+nix10
+''');
+  return base;
+}
+</pre>
+* <code>final base = path.join(Directory.systemTemp.path, 'dgrep');</code> Damit der Test plattformunabhängig ist, also unter Linux und Windows funktioniert, fragen wir mit <code>Directory.systemTemp.path</code> den Namen des temporären Verzeichnisses ab, unter Linux ist das '/tmp', unter Windows 'c:\temp' oder ähnliches. Dieses Verzeichnis wird mit der Funktion <code>join()</code> mit dem Unterverzeichnis namens <code>dgrep</code> ergänzt, so dass in <code>base</code> dann unter Linux <code>/tmp/dgrep</code> und unter Windows <code>c:\temp\dgrep</code> steht.
+* <code>writeString(join(base, 'text1.data'), string: '333');</code>
+** <code>join(base, 'text1.data')</code> setzt den Dateinamen aus Basisverzeichnis und Namen <code>text1.data</code> zusammen.
+** <code>writeString</code> schreibt den String <code>333</code> in diese Datei.
+* <code>writeString(file3, string: ...</code> Hier wird ein mehrzeiliger String benutzt, der mit jeweils drei Appostrophen umrahmt ist. Das gestaltet den Programmtext übersichtlicher als die Zeilentrenner mit dem Metazeichen <code>\n</code> einzutragen.
+* <code>return base; </code> Das Ergebnis der Funktion ist das Basisverzeichnis.
+
+= Hauptprogramm und erster Test =
+<pre>void main() {
+  final baseDirectory = init();
+  final txtFilePattern = join(baseDirectory, '*.txt');
+  SearchEngine.storeResult = true;
+
+  group('search', () {
+    test('recursive search', () {
+      final engine = SearchEngine.execute([
+        r'\d',
+        '*.y~!X',
+        txtFilePattern,
+        '--recursive',
+      ]);
+      expect(engine.lines.length, 3);
+      expect(engine.lines[0],
+          endsWith('text1.txt-2: 3 Chinesen mit dem Kontrabass.'));
+      expect(engine.lines[1], endsWith('text2.txt-1: Teil2'));
+      expect(engine.lines[2], endsWith('text2.txt-3: In Zeile 3, TEIL 3'));
+    });
+...
+}
+</pre>
+* Jeder Unittest ist ein normales Programm, braucht daher eine Funktion <code>main</code>.
+* <code>SearchEngine.storeResult = true;</code> Damit die Suchergebnisse in der Klasse <code>SearchEngine</code> gespeichert werden, setzen wir das statische Attribut <code>storeResult</code> auf <code>true</code>.
+* Die Tests können mittels der Funktion <code>group()</code> gruppiert werden, das steigert die Übersicht.
+* <code>test('recursive search', () { ... });</code> Der eigentliche Test findet in der Callbackfunktion (dem zweiten Parameter) der Funktion <code>test()</code> statt.
+* <code>final engine = SearchEngine.execute([r'\d', ...]);</code>
+** Der Aufruf der statischen Methode <code>execute()</code> bekommt die Simulation der Programmargumente übergeben.
+** Dies entspricht dem Aufruf in der Eingabeaufforderung: 
+** <code>dgrep \d *.y~!X  c:\temp\dgrep\*.txt --recursive</code>
+** oder in Linux:
+** <code>dgrep '\d' '*.y~!X' '/tmp/dgrep/*.txt' --recursive</code>
+* Wir suchen also eine Dezimalziffer (als regulärer Ausdruck: <code>\d</code>) in den Dateien, die im aktuellen Verzeichnis liegen und die Endung <code>.y~!X</code> oder im Basisverzeichnis liegen, mit der Endung <code>.txt</code>. Es wird auch in Unterverzeichnissen (<code>--recursive</code>) gesucht. Das erste Dateisuchmuster <code>*.y~!X</code> ist so gewählt, dass damit keine Dateien gefunden werden, aber normalerweise etliche Unterverzeichnisse durchlaufen werden. Wir testen gleichzeitig, ob die Angabe von zwei Dateisuchmustern funktioniert.
+* Die Funktion <code>expect()</code> hat als ersten Parameter den zu testenden Wert, als zweiten den erwarteten Wert.
+* <code>expect(engine.lines.length, 3);</code>
+** Da wir oben das Attribut <code>SearchEngine.storeResult</code> gesetzt haben, landen die Trefferzeilen im Attribut <code>lines</code>, das eine Stringliste ist. Wir erwarten also 3 Trefferzeilen.
+* <code>expect(engine.lines[0], endsWith('text1.txt-2: 3 Chinesen mit dem Kontrabass.'));</code>
+** Die Trefferzeile beginnt mit dem vollen Dateinamen, der unter Linux bzw. Windows verschieden ist. Daher prüfen wir nur den Rest der Zeile mit <code>endsWith()</code>.
+* Analog werden die zwei anderen Zeilen getestet.
+
+= Die weiteren Tests =
+* Die weiteren Tests laufen nach dem gleichem Schema wie der erste Test ab.
+* Jeder Test prüft die Funktion einer Option bzw. die Kombination von Optionen.
+
+= Die Gruppe 'errors' =
+Die zweite Gruppe ist mit 'errors' als Beschreibung gekennzeichnet: Sie prüft die Fehlersituationen:
+<pre>group('errors', () {
+  test('wrong pattern', () {
+    final engine = SearchEngine.execute([r'*', '.']);
+    expect(engine.lines.length, 0);
+  });
+  test('unknown option', () {
+    final engine = SearchEngine.execute([r'nixda', '*.nix', '--none-known']);
+    expect(engine, isNull);
+  });
+  test('to few arguments', () {
+    final engine = SearchEngine.execute([]);
+    expect(engine, isNull);
+  });
+});
+</code>
+* <code>engine = SearchEngine.execute([r'*', '.']);</code> Hier ist ein unzulässiger regulärer Ausdruck als Textsuchmuster angegeben: <code>*</code> ist nicht erlaubt, vor dem Stern muss ein Zeichen, eine Zeichenklasse oder eine Klammer stehen. Das Ergebnis der Methode <code>execute</code> muss dann <code<null</code> sein.
+* <code>engine = SearchEngine.execute([r'nixda', '*.nix', '--none-known']);</code> Wir verwenden eine unbekannte Option <code>--none-known</code>. Wieder muss das Ergebnis <code>null</code> sein, was mit der Konstante <code>isNull</code> festgelegt wird.
+* <code>engine = SearchEngine.execute([]);</code> Keine Argumente anzugeben ist ebenfalls ein Fehler, der als Ergebnis <code>null</code> liefern muss.
