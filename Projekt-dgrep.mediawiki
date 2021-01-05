@@ -6,19 +6,16 @@ Mit zahlreichen Optionen kann die Suche eingegrenzt und die Ausgabe spezifiziert
 Das Programm hat eine Erklärfunktion (Aufruf mit Option "--help" oder "-h").
 
 == Beschreibung ==
-<pre>Usage: dgrep [<options>] <pattern> <file1> [<file2>] ..
+<pre>Usage: dgrep [<options>] <pattern> [<file1> [<file2> ...]]
   Searches <pattern> in <file1> <file2>...
-  <fileN>: a filename pattern or a directory, e.g. "/opt" "opt/*.txt" "*.doc"
-Examples:
- dgrep -r "version.*2"
- dgrep -V2 -i -r "happy|lucky" "*.txt" "--excluded=test.*" "--excluded-dirs=.git|.config" 
+  <fileN>: a directory or a shell file pattern like '*.txt'
+    or both like /home/*.txt
 <option>:
 -c, --count               Show only the count of lines with hits (per file)
 -i, --ignore-case         The search is case insensitive
 -v, --invert-match        Show lines that do not contain the pattern
     --process-binaries    Normally binary files will not be processed
 -h, --help                Show the command description
--H, --hits                Show only the number of hits (per file): a line can contain many hits
 -l, --list                Show the filename only, not the matching lines
 -r, --recursive           Searches in all sub directories too
 -w, --word                The patter describes a word: a hit will be delimited by word boundaries
@@ -54,7 +51,6 @@ Examples:
     --exit-lines          Stops the search if that number of matching lines is reached (over all files)
     --exit-files          Stops the search if that number of files with matching lines is reached
 -V, --verbose-level       0: no additional info 1: summary 2: detail 3: loop 4: fine
-                          (defaults to "0")
 </pre>
 = Kenntnisse =
 * Umgang mit Verzeichnissen und Dateien
