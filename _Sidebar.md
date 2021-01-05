@@ -8,4 +8,3 @@
   * [[Anwendung von Callbackfunktionen in Maps]]
 * [[Unittest]]
 * [[Projekt dgrep]]
-* [[Refaktorierung dgrep]]
