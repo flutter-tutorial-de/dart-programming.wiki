@@ -21,6 +21,7 @@ Die vorgestellten Programme sind Kommandozeilenprogramme, haben also keine grafi
 ** [[Anwendung von Callbackfunktionen in Maps]]
 * [[Unittest]]
 * [[Projekt dgrep]]: Suche eines regulären Ausdrucks in einem oder mehreren Dateibäumen.
+* [[Refaktorierung dgrep]]
 
 = Weitere Tutorials =
 * [https://github.com/flutter-tutorial-de/dart-basics-tutorial/wiki#Weitere_Tutorials Dart für Anfänger]
