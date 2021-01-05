@@ -1,0 +1,138 @@
+= Zielsetzung =
+Es wir ein Kommandozeilenprogramm erstellt, das einen String, definiert mit einem regulären Ausdruck, in Dateien, evt. in mehreren Dateibäumen, sucht.
+
+Mit zahlreichen Optionen kann die Suche eingegrenzt und die Ausgabe spezifiziert werden.
+
+Das Programm hat eine Erklärfunktion (Aufruf mit Option "--help" oder "-h").
+
+== Beschreibung ==
+<pre>Usage: dgrep [<options>] <pattern> <file1> [<file2>] ..
+  Searches <pattern> in <file1> <file2>...
+  <fileN>: a filename pattern or a directory, e.g. "/opt" "opt/*.txt" "*.doc"
+Examples:
+ dgrep -r "version.*2"
+ dgrep -V2 -i -r "happy|lucky" "*.txt" "--excluded=test.*" "--excluded-dirs=.git|.config" 
+<option>:
+-c, --count               Show only the count of lines with hits (per file)
+-i, --ignore-case         The search is case insensitive
+-v, --invert-match        Show lines that do not contain the pattern
+    --process-binaries    Normally binary files will not be processed
+-h, --help                Show the command description
+-H, --hits                Show only the number of hits (per file): a line can contain many hits
+-l, --list                Show the filename only, not the matching lines
+-r, --recursive           Searches in all sub directories too
+-w, --word                The patter describes a word: a hit will be delimited by word boundaries
+-x, --excluded            A regular expression for files to skip, e.g. ".*.(bak|sic)"
+-X, --excluded-dirs       A regular expression for directory to skip, e.g. "test|.git|.config
+-f, --format              Describes the format of a found line
+                          The format is a string with placeholders. 
+                          Example: The name of the file is "/doc/data.txt", the search pattern is "(\w+).* (\d+\.\d\d) "
+                            the found line is "apples: 20 kg 20.00 EUR"
+                          %f% full name of the file, e.g. "/doc/data.txt"
+                          %p% the path of the file, e.g. "/doc"
+                          %n% the node, e.g. "data.txt"
+                          %F% the filename, e.g. "data"
+                          %e% the extension, e.g. ".txt"
+                          %#% the line number
+                          %h% the hit, e.g. ": 20 "
+                          %c% the count of hit lines. Only meaningful together with option "--count"
+                          %l% the line with the hit, e.g. "apples: 20 kg 20.00 EUR"
+                          %1% the first group, e.g. "apple"
+                          %2% the 2.nd group, e.g. "20.00"
+                          ...
+                          %9% the 9.th group, e.g. "" (not found)
+                          A meaningful format of the above example: "%f%: product: %1% price: %2%"
+-F, --format-context      Describes the format of a context line (see above-context...)
+                          The format is a string with placeholders like the option --format.
+-a, --above-context       That number of lines above the hit line will be showed
+                          (defaults to "0")
+-C, --context             That number of lines above and below the hit line will be showed
+                          (defaults to "0")
+-b, --below-context       That number of lines below the hit line will be showed
+                          (defaults to "0")
+    --break-lines         Stops the search in a file if that number of matching lines is reached
+    --exit-lines          Stops the search if that number of matching lines is reached (over all files)
+    --exit-files          Stops the search if that number of files with matching lines is reached
+-V, --verbose-level       0: no additional info 1: summary 2: detail 3: loop 4: fine
+                          (defaults to "0")
+</pre>
+= Kenntnisse =
+* Umgang mit Verzeichnissen und Dateien
+* Rekursiver Methodenaufruf
+* Unittests
+
+= Projekt erstellen =
+* IdeaIC starten
+* Menü: <code>File</code> - <code>New</code> - <Project>
+* Linke Spalte: <code>Dart</code>
+* Dart-SDK:
+** Windows: c:\dart-sdk
+** Linux: ~/dart-sdk
+* Es erscheint eine Listbox, dort <code>Console-Application a command-line application sample</code> anklicken
+* <code>Next</code>-Button 
+* Project name: <code>dgrep</code>
+* Project loction:
+** Linux: <code>~/dev/dgrep</code>
+** Windows: <code>c:\dev\dgrep</code>
+* <code>Finish</code>-Button
+Damit ist das Projekt names <code>dgrep</code> erstellt.
+
+= Projekt erkunden =
+* Linke Spalte: <code>Projects</code> anklicken
+* Es wird ein Ordner namens <code>dgrep</code> sichtbar
+* auf das Symbol ">" klicken, dann klappt das Verzeichnis aus
+* Im Unterverzeichnis <code>bin</code> liegt die Datei mit dem Hauptprogramm, <code>dgrep.dart</code>.
+* Herunterladen der Datei [https://github.com/flutter-tutorial-de/dart-programming Zip-Datei] und diese im Projektverzeichnis (<code>c:\dev\dgrep</code> oder <code>~/dev/dgrep</code>) entpacken.
+
+== dgrep.dart ==
+Wir tragen ein:
+<pre>import 'package:dgrep/search_engine.dart';
+
+void main(List<String> arguments) {
+  SearchEngine.execute(arguments);
+}
+</pre>
+* <code>package:dgrep/search_engine.dart</code> Wir importieren die Klasse <code>SearchEngine</code>.
+* <code>SearchEngine.execute(arguments);</code> Die Klasse <code>SearchEngine</code> besitzt eine statische Methode <code>execute()</code>, die als Parameter die Liste der Programmargument erhält und die Suche erledigt.
+
+== pubspec.yaml ==
+Wir verwenden zwei externe Pakete, <code>path</code> für Behandlung von Dateinamen und <code>args</code> für die Auswertung von Programmargumenten.
+
+Dazu kommt das externe Paket für Unittests <code>test</code> und die Unterstützung für die Quellcodeanalyse <code>pedantic</code>
+
+Die Datei <code>pubspec.yaml</code> muss deshalb so aussehen:
+<pre>name: dgrep
+description: A program for searching regular expressions in files.
+version: 0.1.0
+
+environment:
+  sdk: '>=2.10.0 <3.0.0'
+
+#dependencies:
+  args: ^1.6.0
+  path: ^1.7.0
+
+dev_dependencies:
+  pedantic: ^1.9.0
+  test: ^1.15.7
+</pre>
+
+== Die Quellcodedateien ==
+Durch das obige Entpacken der Zip-Datei gibt es folgende Dateien im Verzeichnis <code>lib</code>:
+
+* Die [[Datei helper.dart]]: kleine Hilfsfunktionen, die sonst nirgens hinpassen.
+* Die [[Datei search_engine.dart]]: die Klasse <code>SearchEngine</code>, die die Suche organisiert.
+
+Zu jeder obigen Datei gehört eine Datei, die die Unittests enthält. Per Konvention wird einfach ein <code>_test</code> an den Namen angehängt.
+* Die [[Datei helper_test.dart]]: testet die Funktionen.
+* Die [[Datei search_engine_test.dart]]: testet die Klasse <code>SearchEngine</code>
+
+= Programm compilieren =
+== Windows ==
+* Eingabeaufforderung starten
+* <code>gdev dgrep</code>
+* <code>dcompile dgrep</code>
+Danach gibt es die Datei <code>c:\dev\bin\dgrep.exe</code>
+Dieses Programm kann in der Eingabeaufforderung gestartet werden.
+<pre>dgrep -r "main" "c:\dev\*.dart" -V2
+</pre>
