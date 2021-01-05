@@ -126,6 +126,16 @@ Zu jeder obigen Datei gehört eine Datei, die die Unittests enthält. Per Konven
 * Die [[Datei helper_test.dart]]: testet die Funktionen.
 
 = Programm compilieren =
+== Linux ==
+* Terminal öffnen
+<pre>gdev dsuche
+dcompile dsuche
+</code>
+Danach gibt es die Datei <code>/usr/local/bin/dsuche</code>.
+Dieses Programm kann in der Eingabeaufforderung gestartet werden.
+<pre>dgrep -r main "~/dev/*.dart" -V2
+</pre>
+
 == Windows ==
 * Eingabeaufforderung starten
 * <code>gdev dgrep</code>
