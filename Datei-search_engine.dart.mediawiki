@@ -512,10 +512,10 @@ static SearchEngine execute(List<String> arguments) {
       'exit-files',
       'verbose-level'
     ];
-    if (results.rest.isEmpty) {
-      usage('too few arguments');
-    } else if (results['help']) {
+    if (results['help']) {
       usage(null, parser: parser);
+    } else if (results.rest.isEmpty) {
+        usage('too few arguments');
     } else if (testIntArguments(results, intArgs, usage) &&
         testRegExpArguments(results, ['excluded', 'excluded-dirs'], usage)) {
       if (results.rest.isEmpty) {
@@ -538,8 +538,8 @@ static SearchEngine execute(List<String> arguments) {
 * <code>final parser = ArgParser();</code> Initialisierung der Verarbeitung von Programmargumenten.
 * <code>addFlags(parser);</code> und <code>addOptions(parser);</code> fügen die Optionen dazu.
 * <code>results = parser.parse(arguments);</code> Die Verarbeitung der Programmargumente wird erledigt, Ergebnis ist ein Objekt vom Typ <code>ArgResults</code>.
-* <code>if (results.rest.isEmpty)</code> Das Attribut <code>rest</code> der Klasse <code>ArgResults</code> enthält alle Programmargumente, die keine Optionen sind, die also nicht mit '-' anfangen. Diese Liste wird getestet, ob sie leer ist. Wenn ja, liegt der Fehler "zu wenig Argumente" vor, der mit der Funktion <code>usage()</code> ausgegeben wird.
 * <code>if (results['help'])</code> Wurde die Option <code>--help</code> angegeben? Wenn ja wird die Beschreibung mittels <code>usage(null, parser: parser);</code> ausgegeben, ohne Fehlermeldung (erster Parameter ist <code>null</code>). Wir sehen hier, dass auf die Optionen von <code>results</code> mittels der eckigen Klammern zugegriffen werden kann, wie bei einer Map.
+* <code>if (results.rest.isEmpty)</code> Das Attribut <code>rest</code> der Klasse <code>ArgResults</code> enthält alle Programmargumente, die keine Optionen sind, die also nicht mit '-' anfangen. Diese Liste wird getestet, ob sie leer ist. Wenn ja, liegt der Fehler "zu wenig Argumente" vor, der mit der Funktion <code>usage()</code> ausgegeben wird.
 * <code>if (testIntArguments(...)</code> Test, ob die Optionen mit Ganzzahlen korrekt belegt wurden. Siehe [[Datei helper.dart]].
 * <code>&& testRegExpArguments(...)</code> Test, ob die regulären Ausdrücke korrekt sind. Siehe [[Datei helper.dart]].
 * <code>engine = SearchEngine(...)</code> Die Suchverarbeitung wird initialisiert...
