@@ -18,7 +18,7 @@ import 'package:path/path.dart' as path;
 * Die anderen Importe betreffen das interne Paket <code>dart:io</code> und die externen Pakete <code>args</code>, <code>test</code> und <code>path</code>.
 * <code>import 'package:path/path.dart' as path;</code> 
 ** Es gibt folgendes Problem: die Pakete test und path enthalten jeweils eine Funktion <code>equals()</code>.
-** Zur Auflösung des Konflikts wird der Zugriffsname <code>path</code> (hinter '''as''') definiert, das bedeutet dass alle Zugriffen auf Namen aus dem Paket mit einem <code>path.</code> erfolgen müssen, beispielsweise <path.join()</code>.
+** Zur Auflösung des Konflikts wird der Zugriffsname <code>path</code> (hinter '''as''') definiert, das bedeutet dass alle Zugriffen auf Namen aus dem Paket mit einem <code>path.</code> erfolgen müssen, beispielsweise <code>path.join()</code>.
 ** Der Zugriffsname könnte auch <code>blabla</code> heißen, per Konvention wird aber der Paketname verwendet.
 
 = Die Tests =
