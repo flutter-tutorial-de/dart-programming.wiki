@@ -122,8 +122,8 @@ Durch das obige Entpacken der Zip-Datei gibt es folgende Dateien im Verzeichnis 
 * Die [[Datei search_engine.dart]]: die Klasse <code>SearchEngine</code>, die die Suche organisiert.
 
 Zu jeder obigen Datei gehört eine Datei, die die Unittests enthält. Per Konvention wird einfach ein <code>_test</code> an den Namen angehängt.
-* Die [[Datei helper_test.dart]]: testet die Funktionen.
 * Die [[Datei search_engine_test.dart]]: testet die Klasse <code>SearchEngine</code>
+* Die [[Datei helper_test.dart]]: testet die Funktionen.
 
 = Programm compilieren =
 == Windows ==
