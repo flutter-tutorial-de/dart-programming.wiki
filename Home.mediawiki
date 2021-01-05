@@ -22,4 +22,6 @@ Die vorgestellten Programme sind Kommandozeilenprogramme, haben also keine grafi
 * [[Unittest]]
 * [[Projekt dgrep]]: Suche eines regulären Ausdrucks in einem oder mehreren Dateibäumen.
 
+= Weitere Tutorials =
+* [https://github.com/flutter-tutorial-de/dart-basics-tutorial/wiki#Weitere_Tutorials Dart für Anfänger]
 
