@@ -18,7 +18,7 @@ Das Programm hat eine Erklärfunktion (Aufruf mit Option "--help" oder "-h").
 -h, --help                Show the command description
 -l, --list                Show the filename only, not the matching lines
 -r, --recursive           Searches in all sub directories too
--w, --word                The patter describes a word: a hit will be delimited by word boundaries
+-w, --word                The pattern describes a word: a hit will be delimited by word boundaries
 -x, --excluded            A regular expression for files to skip, e.g. ".*.(bak|sic)"
 -X, --excluded-dirs       A regular expression for directory to skip, e.g. "test|.git|.config
 -f, --format              Describes the format of a found line
@@ -51,7 +51,9 @@ Das Programm hat eine Erklärfunktion (Aufruf mit Option "--help" oder "-h").
     --exit-lines          Stops the search if that number of matching lines is reached (over all files)
     --exit-files          Stops the search if that number of files with matching lines is reached
 -V, --verbose-level       0: no additional info 1: summary 2: detail 3: loop 4: fine
+                          (defaults to "0")
 </pre>
+
 = Kenntnisse =
 * Umgang mit Verzeichnissen und Dateien
 * Rekursiver Methodenaufruf
@@ -78,7 +80,7 @@ Damit ist das Projekt names <code>dgrep</code> erstellt.
 * Es wird ein Ordner namens <code>dgrep</code> sichtbar
 * auf das Symbol ">" klicken, dann klappt das Verzeichnis aus
 * Im Unterverzeichnis <code>bin</code> liegt die Datei mit dem Hauptprogramm, <code>dgrep.dart</code>.
-* Herunterladen der Datei [https://github.com/flutter-tutorial-de/dart-programming Zip-Datei] und diese im Projektverzeichnis (<code>c:\dev\dgrep</code> oder <code>~/dev/dgrep</code>) entpacken.
+* Herunterladen der Datei [https://github.com/flutter-tutorial-de/dart-programming/raw/main/resources/dgrep.v1.zip dgrep.v1.zip] und diese im Projektverzeichnis (<code>c:\dev\dgrep</code> oder <code>~/dev/dgrep</code>) entpacken.
 
 == dgrep.dart ==
 Wir tragen ein:
