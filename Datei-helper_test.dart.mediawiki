@@ -95,7 +95,7 @@ Der Test von <code>isBinary()</code> ist deshalb interessant, weil hier erst mal
   expect(isBinary(file3.path), isTrue);
 });
 </pre>
-* <code>final base = path.join(Directory.systemTemp.path, 'helper');</code> Damit der Test plattformunabhängig ist, also unter Linux und Windows funktioniert, fragen wir mit <code>Directory.systemTemp.path</code> den Namen des temporären Verzeichnisses ab, unter Linux ist das '/tmp', unter Windows c:\temp oder ähnliches.
+* <code>final base = path.join(Directory.systemTemp.path, 'helper');</code> Damit der Test plattformunabhängig ist, also unter Linux und Windows funktioniert, fragen wir mit <code>Directory.systemTemp.path</code> den Namen des temporären Verzeichnisses ab, unter Linux ist das '/tmp', unter Windows c:\temp oder ähnliches. Dieses Verzeichnis wird mit der Funktion <code>join()</code> mit dem Unterverzeichnis namens <code>helper</code> ergänzt, so dass in <code>base</code> dann unter Linux <code>/tmp/helper</code> und unter Windows <code>c:\temp\helper</code> steht.
 * <code>final file1 = path.join(base, 'notBinary.01');</code> mit der Funktion <code>join</code> aus dem Paket <code>path</code> setzen wir plattformunabhängig einen Dateinamen aus Verzeichnis und Namen zusammen.
 * <code>writeString(file1, string: 'abc\r\n\t\f');</code> schreibt einen normalen Text in eine Datei (siehe [[Datei helper.dart]]).
 * <code>expect(isBinary(file1), isFalse);</code> Eine normale Textdatei ist nicht binär, wir erwarten als Ergebnis also <code>false</code>.
