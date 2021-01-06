@@ -46,6 +46,10 @@ Programm ab, wenn "genügend" Dateien mit Treffern gefunden ist.
 Mit Generator sofort nach Eintreffen der Bedingung, wenn vorher aber die Dateien
 aufgesammelt werden, erst nach dem langdauerenden Sammeln aller Dateien.
 
+= Der Quellcode =
+Bitte die Datei [https://github.com/flutter-tutorial-de/dart-programming/raw/main/resources/dgrep.v2.zip dgrep.v2.zip] herunterladen und
+die Zipdatei im Projektverzeichnis von dgrep (~/dev/dgrep oder c:\dev\dgrep) entpacken. Dabei müssen die vorhandenen Dateien überschrieben werden.
+
 = Die Klasse FileSupplier =
 Eine Diskussion der Klasse mit dem Generator findet in [[Datei file_supplier.dart]] statt.
 
