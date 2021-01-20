@@ -22,6 +22,7 @@ Die vorgestellten Programme sind Kommandozeilenprogramme, haben also keine grafi
 * [[Unittest]]
 * [[Projekt dgrep]]: Suche eines regulären Ausdrucks in einem oder mehreren Dateibäumen.
 * [[Refaktorierung dgrep]]
+* [[Projekt ddouble]]: Suche nach Duplikaten von Dateien.
 
 = Weitere Tutorials =
 * [https://github.com/flutter-tutorial-de/dart-basics-tutorial/wiki#Weitere_Tutorials Dart für Anfänger]
