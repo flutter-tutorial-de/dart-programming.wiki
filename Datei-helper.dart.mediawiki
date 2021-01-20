@@ -42,7 +42,7 @@ bool isBinary(String filename) {
   return rc;
 }
 </pre>
-* <code>/// Tests ...</code> Eine kurze Beschreibung der Funktion. Hinweis: Kommentare mit  3 Schrägstrichen <code>///</code> werden automatisch in die Dokumentation übernommen. Verweise in den Code werden mit eckigen Klammern angezeigt, z.B. [filename] besagt, dass <code>filename</code> ein Parameter ist.
+* <code>/// Tests ...</code> Eine kurze Beschreibung der Funktion. Hinweis: Kommentare mit drei Schrägstrichen <code>///</code> werden automatisch in die Dokumentation übernommen. Verweise in den Code werden mit eckigen Klammern angezeigt, z. B. [filename] besagt, dass <code>filename</code> ein Parameter ist.
 * <code>bool isBinary(String filename) {</code> Die Funktion hat als Ergebnis einen Wahrheitswert (bool) und als Parameter einen String, der den vollen Dateinamen angibt.
 * <code>file = File(filename);</code>
 ** Im Paket "dart:io" gibt es die Klasse <code>File</code>, die im Konstruktor den Dateinamen bekommt.
@@ -243,7 +243,7 @@ void writeString(String filename, {String string, List<String> list}) {
 </pre>
 * <code>void writeString(String filename, {String string, List<String> list}) {</code>
 ** Es werden benannte Parameter benutzt: <code>string</code> und <code>list</code>.
-** <code>try { ... } on FileSystemException catch (exc) {</code> Passiert bei einer Dateioperation ein Fehler (z.B. keine Berechtigung beim Erzeugen der Datei), wird dieser Fehler gemeldet: <code>print('+++ $exc');</code>
+** <code>try { ... } on FileSystemException catch (exc) {</code> Passiert bei einer Dateioperation ein Fehler (z. B. keine Berechtigung beim Erzeugen der Datei), wird dieser Fehler gemeldet: <code>print('+++ $exc');</code>
 * <code>final base = dirname(filename);</code> Wir verwenden das Paket <code>path</code>. Dort ist die Funktion <code>dirname()</code> definiert, die den Namen des Verzeichnisses einer Datei ermittelt, für alle Betriebssysteme.
 * <code>if (base.isNotEmpty)</code> Wenn ein Verzeichnis Teil des Dateinamens ist...
 * <code>Directory(base).createSync(recursive: true);</code>

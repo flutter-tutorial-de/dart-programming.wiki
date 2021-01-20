@@ -87,7 +87,7 @@ nix10
 * Wir suchen also eine Dezimalziffer (als regulärer Ausdruck: <code>\d</code>) in den Dateien, die im aktuellen Verzeichnis liegen und die Endung <code>.y~!X</code> oder im Basisverzeichnis liegen, mit der Endung <code>.txt</code>. Es wird auch in Unterverzeichnissen (<code>--recursive</code>) gesucht. Das erste Dateisuchmuster <code>*.y~!X</code> ist so gewählt, dass damit keine Dateien gefunden werden, aber normalerweise etliche Unterverzeichnisse durchlaufen werden. Wir testen gleichzeitig, ob die Angabe von zwei Dateisuchmustern funktioniert.
 * Die Funktion <code>expect()</code> hat als ersten Parameter den zu testenden Wert, als zweiten den erwarteten Wert.
 * <code>expect(engine.lines.length, 3);</code>
-** Da wir oben das Attribut <code>SearchEngine.storeResult</code> gesetzt haben, landen die Trefferzeilen im Attribut <code>lines</code>, das eine Stringliste ist. Wir erwarten also 3 Trefferzeilen.
+** Da wir oben das Attribut <code>SearchEngine.storeResult</code> gesetzt haben, landen die Trefferzeilen im Attribut <code>lines</code>, das eine Stringliste ist. Wir erwarten also drei Trefferzeilen.
 * <code>expect(engine.lines[0], endsWith('text1.txt-2: 3 Chinesen mit dem Kontrabass.'));</code>
 ** Die Trefferzeile beginnt mit dem vollen Dateinamen, der unter Linux bzw. Windows verschieden ist. Daher prüfen wir nur den Rest der Zeile mit <code>endsWith()</code>.
 * Analog werden die zwei anderen Zeilen getestet.

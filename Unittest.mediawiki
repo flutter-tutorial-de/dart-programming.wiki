@@ -20,7 +20,7 @@ Kleine "sinnvolle" Einheiten sind:
 Aktiv genutzte Software unterliegt Änderungsbedarf:
 * Es werden mehr Funktionalitäten gewünscht
 * Es zeigen sich Fehler
-* Äußere Bedingungen ändern sich, z.B. eine verwendete Bibliothek ändert die Schnittstelle, ein Sprachmittel der Programmiersprache wird als "veraltet" (englisch deprecated) gekennzeichnet.
+* Äußere Bedingungen ändern sich, z. B. eine verwendete Bibliothek ändert die Schnittstelle, ein Sprachmittel der Programmiersprache wird als "veraltet" (englisch deprecated) gekennzeichnet.
 In solchen Fällen kann es sinnvoll sein, nicht nur an wenigen Stellen kleine Änderungen vorzunehmen, sondern die Grundstruktur zu ändern, so dass viele Stellen betroffen sind. Diesen Vorgang nennt man '''Restrukturierung''', englisch '''Refactoring'''.
 
 Hier sind Tests Gold wert: Jede Situation, in der ein Test die Richtigkeit nachweist, wird sich nach der Änderung wieder richtig verhalten.

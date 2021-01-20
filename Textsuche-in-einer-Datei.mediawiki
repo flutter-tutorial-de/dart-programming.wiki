@@ -40,7 +40,7 @@ Damit ist das Projekt names <code>dsuche</code> erstellt.
 * Kopiere folgenden Code in diese Datei:
 <pre>import 'dart:io';
 /// Durchsuchen einer Datei nach einem regulären Ausdruck.
-/// [args]: Programm-Argumente, z.B. [r'https?://', 'rechnung.txt']
+/// [args]: Programm-Argumente, z. B. [r'https?://', 'rechnung.txt']
 void main(List<String> args) {
   if (args.length < 2){
     print('Gebrauch: dsuche <suchmuster> <date>\nBeispiel: dsuche "https?://" rechnung.txt');
@@ -61,10 +61,10 @@ void main(List<String> args) {
 ** Das sind die sogenannten Programmparameter: Wird das Programm in der Eingabeaufforderung aufgerufen, kann man diesem zusätzliche Informationen mitgeben, in unserem Fall, welcher Text gesucht wird und in welcher Datei. Diese Informationen landen in dem Parameter <code>args</code>
 * <code>args.length < 2</code> Wir prüfen, ob weniger als zwei Parameter angegeben wurden. Wenn ja, geben wir eine Fehlermeldung aus und sind fertig.
 * <code>final lines = File(args[1]).readAsLinesSync();</code> Wir benutzen die Bibliothek <code>dart:io</code> zum Einlesen der Datei:
-** <code>File(args[1])</code>erstellt ein Objekt der Klasse <code>File</code>, das mit dem 2.ten Argument spezifiziert wird.
+** <code>File(args[1])</code>erstellt ein Objekt der Klasse <code>File</code>, das mit dem zweiten Argument spezifiziert wird.
 ** Hinweis: das erste Argument ist args[0]
 ** Die Methode <code>readAsLinesSync()</code> der Klasse <code>File</code> liest den Inhalt der Datei und liefert die einzelnen Zeilen in einer Liste von Strings ab, die bei uns in der Variablen <code>lines</code> gespeichert wird.
-* <code>RegExp regExp = RegExp(args[0], caseSensitive: false)</code> Aus dem ersten Programmargument <code>args[0]</code> erzeugen wir ein Objekt der Klasse <code>RegExp</code>, mit der Option <code>caseSensitive</code> false, d.h. Groß-/Kleinschreibung ist bei der Stringsuche egal.
+* <code>RegExp regExp = RegExp(args[0], caseSensitive: false)</code> Aus dem ersten Programmargument <code>args[0]</code> erzeugen wir ein Objekt der Klasse <code>RegExp</code>, mit der Option <code>caseSensitive</code> false, d. h. Groß-/Kleinschreibung ist bei der Stringsuche egal.
 * <code>for (var line in lines)</code> Mit dieser Schleife verarbeiten wir Zeile für Zeile, die jeweils in der Variable <code>line</code> zur Verfügung steht.
 * <code>regExp.firstMatch(line) != null</code> Wir prüfen, ob der Suchstring im Objekt <code>regExpr</code> in der Zeile <code>line</code> vorkommt: Wenn ja, wird die Zeile ausgegeben.
 

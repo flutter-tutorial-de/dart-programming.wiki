@@ -12,7 +12,7 @@ Später gilt der Link:
 * [https://developer.android.com/studio Download Stabile Version]
 
 * Version herunterladen
-* Der Download ist eine Zipdatei, in der der Ordner Android-Studio enthalten ist. Diesen Ordner nach c:\ kopieren, z.B. mit Drag-and-Drop.
+* Der Download ist eine Zipdatei, in der der Ordner Android-Studio enthalten ist. Diesen Ordner nach c:\ kopieren, z. B. mit Drag-and-Drop.
 * Order c:\android-studio\bin öffnen:
 * Doppelklick auf studio64.exe
 * Bei der somit gestarteten Installation werden Einstellungen wie Design (Theme) abgefragt, im Zweifel die Voreinstellungen benutzen.

@@ -30,7 +30,7 @@ apt install dart
 * https://www.jetbrains.com/de-de/idea/download
 * Die "Community"-Variante herunterladen
 
-Das Paket herunterladen, z.B. ins persönliche Download-Verzeichnis.
+Das Paket herunterladen, z. B. ins persönliche Download-Verzeichnis.
 == Idea-IC installieren ==
 <pre>
 cd
