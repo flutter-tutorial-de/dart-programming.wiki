@@ -1,11 +1,10 @@
 = Einleitung =
-Glossar: '''IDE''': integrated development environment, integrierte Entwicklungsumgebung
+Glossar: '''IDE''': integrated development environment, übersetzt integrierte Entwicklungsumgebung
 
 Ich habe die Idea-IDE von JetBrains als Arbeitsmittel gewählt, da diese für diesen Zweck kostenfrei benutzt werden darf 
 und für die reine Dart-Entwicklung mehr Komfort bietet als AndroidStudio von Google.
 
-Da AndroidStudio eine Spezialversion der Idea-IDE ist, können die in diesem Tutorial erworbenen Kenntnisse im Umgang mit der IDE beim
-nächsten Tutorial, das mit AndroidStudio arbeitet,  genutzt werden.
+Da AndroidStudio eine Spezialversion der Idea-IDE ist, können die in diesem Tutorial erworbenen Kenntnisse über den Umgang mit der IDE beim nächsten Tutorial, das mit AndroidStudio arbeitet, genutzt werden.
 
 = Installation unter Linux =
 = Voraussetzungen =
