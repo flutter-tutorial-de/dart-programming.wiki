@@ -37,4 +37,11 @@ String init() {
 * <code>final finder = DoubleFinder.execute(['-V', '4', baseDirectory]);</code> Ausführen des Standardfalles: Suche in einem vorgegebenem Verzeichnis.
 * <code>expect(finder.lines.length, 2);</code> Wir erwarten zwei Dupletten, also zwei Zeilen in der Zeilenliste.
 * <code>expect(finder.lines[0], matches(RegExp(r'\S+text4.txt = \S+text3.txt size: 54')));</code> Beschreibung der ersten Duplette. Wir müssen mit einem regulären Ausdruck vergleichen, da der Pfad der Dateien plattformabhängig ist.
+* <code>String init() {</code> Wegen der Übersichtlichkeit erstellen wird die Testumgebung in einer eigenen Funktion namens <code>init</code>.
+* <code>final base = join(Directory.systemTemp.path, 'ddouble');</code> Das Basisverzeichnis erstellen wir im Temporärordner, der je nach Plattform in <code>c:\temp</code> oder <code>/tmp/<code> liegt, der neue Verzeichnisname lautet <code>ddouble</code>:
+** <code>Directory.systemTemp.path</code> liefert das Temporärverzeichnis (als Pfadname).
+** <code>join()</code> fügt an einen Pfad einen weiteren Knoten an, definiert in der Datei <code>helper.dart</code>.
+* <code>writeString(join(base, 'text1.txt'), string: content1 + 'fdklsafdslafdsafda');</code> Wir schreiben in die Datei <code>text1.txt</code> im Verzeichnis <code>base</code> einen den Inhalt <code>content1 + 'fdklsafdslafdsafda'</code>.
+
+
 
