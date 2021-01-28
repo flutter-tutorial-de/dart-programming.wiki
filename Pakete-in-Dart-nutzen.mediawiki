@@ -1,12 +1,11 @@
 = Motivation =
-Ein Grundsatz der Programmierung lautet: Erfinde das Rad nicht nochmal.
+Ein Grundsatz der Programmierung lautet: Erfinde das Rad nicht nochmal!
 
-Im Idealfall wird Programmcode für die Lösung eines Problems nur einmal auf der Welt geschrieben und gepflegt,
-und jeder kann dann diese Lösung benutzen statt selber eine Lösung zu erfinden.
+Im Idealfall wird Programmcode für die Lösung eines Problems nur einmal auf der Welt geschrieben und gepflegt. Danach kann jeder diese Lösung benutzen, anstatt selbst eine Lösung zu erfinden.
 
-Zu diesem Zweck gibt es in Dart Pakete (englisch "packages"). 
+Zu diesem Zweck gibt es in Dart sogenannte Pakete (englisch "packages"). 
 
-Ein Paket ist eine Menge von Funktionen und/oder Klassen, die bestimmten Konventionen genügen, die hier nicht weiter erörtert werden.
+Ein Paket ist eine Menge von Funktionen und/oder Klassen, die bestimmten Konventionen genügen, die hier jedoch nicht weiter erörtert werden.
 
 = Einbindung eines Paketes in den Quellcode =
 == Syntax ==
@@ -25,14 +24,14 @@ void main(){
 
 Warum ist das Paket nicht bei jedem Programm von Dart dabei?
 
-Dadurch würde der Compiler langsamer: Er müsste alle Initialisierung für alle Pakete immer durchführen, auch wenn das Paket nicht gebraucht wird, und die Liste der Namen wäre viel größer, was die Suche langsamer macht usw.
-Ein Programm zum Zählen von Wörtern braucht z. B. keine mathematischen Funktionen.
+Der Grund ist, dass der Compiler dadurch wesentlich langsamer werden würde. Denn er müsste stets alle Initialisierungen für alle Pakete durchführen, auch wenn das Paket nicht gebraucht wird. Auch wäre die Liste der Namen viel größer, was wiederum die Suche langsamer machen würde.
+Und ein Programm zum Zählen von Wörtern braucht beispielsweise keine mathematischen Funktionen usw.
 
-Es gibt eine Reihe von Paketen, die bei Dart immer vorhanden sind. Die wichtigsten:
-* dart:async Asynchrone Programmierung
-* dart:collection Weitere Container, z. B. doppelt verlinkte Listen
+Es gibt eine Reihe von Paketen, die bei Dart immer vorhanden sind. Die wichtigsten sind:
+* dart:async - Asynchrone Programmierung
+* dart:collection - Weitere Container, z. B. doppelt verlinkte Listen
 * dart:convert Datenconvertierung, z. B. Bytes nach UTF-8
-* dart:core Das einzige Paket, das immer vorhanden ist, auch ohne Import: Enthält z. B. die Klasse '''String'''
+* dart:core Das einzige Paket, das immer vorhanden ist, auch ohne Import: Enthält z. B. die Klasse '''String'''.
 * dart:math Mathematische Funktionen, z. B. sin()
 * dart:io Dateien, Verzeichnisse, Sockets...
 * dart:isolate Parallelausführung ("Threads")
