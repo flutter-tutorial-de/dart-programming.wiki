@@ -119,10 +119,10 @@ dsuche https?:// links.txt
 </pre>
 
 = Fazit =
-Mit 16 Zeilen Dart-Code wurde ein nützliches Programm erstellt, das mit dem Windows-Programm <code>find</code> konkurieren kann: Es findet einen regulären Ausdruck, was viel mächtiger ist als die primitive Stringsuche von <code>find</code>
+Mit 16 Zeilen Dart-Code wurde ein nützliches Programm erstellt, das mit dem Windows-Programm <code>find</code> konkurrieren kann. Mehr noch, es findet einen regulären Ausdruck, was viel mächtiger ist als die primitive Stringsuche von <code>find</code>!
 
 = Aufgabe =
-Modifiziere den Programmcode so, dass bei "gefundenen Zeilen" am Anfang die Zeilennummer vorangestellt wird, das also die Ausgabe in unserem Beispiel lautet:
+Modifiziere den Programmcode in der Weise, dass bei "gefundenen Zeilen" am Anfang die Zeilennummer vorangestellt wird. In unserem Beispiel soll also die Ausgabe wie folgt aussehen:
 <pre>
 2: Suchen geht mit https://google.com
 3: Spezialwissen findet sich auf http://wikipedia.de
