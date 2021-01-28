@@ -32,7 +32,7 @@ Damit ist das Projekt names <code>dsuche</code> erstellt.
 * Es wird ein Ordner namens <code>dsuche</code> sichtbar.
 * Auf das Symbol ">" klicken, daraufhin klappt das Verzeichnis aus.
 * Im Unterverzeichnis <code>bin</code> liegt die Datei mit dem Hauptprogramm <code>dsuche.dart</code>.
-* Im Unterverzeichnis <code>lib</code> liegt eine zweite Datei <code>dsuche.dart</code>, die ergänzenden Code enthält. Da wir diese Datei in diesem Projekt nicht brauchen, löschen wir diese sofort: <code>Rechte Maustaste</code> - <code>Delete</code>.
+* Im Unterverzeichnis <code>lib</code> liegt eine zweite Datei <code>dsuche.dart</code>, die ergänzenden Code enthält. Da wir diese Datei in diesem Projekt nicht brauchen, löschen wir diese: <code>Rechte Maustaste</code> - <code>Delete</code>.
 * Ziemlich weit unten im Verzeichnis gibt es die Datei <code>pubspec.yaml</code>. Dort werden Pakete eingetragen. In diesem Projekt brauchen wir nichts zusätzliches, daher bleibt die Datei in diesem Fall unverändert.
 
 = Programmcode in dsuche.dart =
@@ -55,22 +55,22 @@ void main(List<String> args) {
   }
 }
 </pre>
-* <code>import 'dart:io';</code> Wir verwenden eine Bibliothek, näheres folgt im folgenden Kapitel.
-* <code>void main(List<String> args)</code> Hier unterscheidet sich die Funktion <code>main()</code> von früheren Beispielen: 
+* <code>import 'dart:io';</code> Wir verwenden eine Bibliothek, näheres folgt im nachfolgenden Kapitel.
+* <code>void main(List<String> args)</code>. Hier unterscheidet sich die Funktion <code>main()</code> von früheren Beispielen: 
 ** Es wird eine Liste von Strings im Parameter <code>args</code> übergeben.
-** Das sind die sogenannten Programmparameter: Wird das Programm in der Eingabeaufforderung aufgerufen, kann man diesem zusätzliche Informationen mitgeben, in unserem Fall, welcher Text gesucht wird und in welcher Datei. Diese Informationen landen in dem Parameter <code>args</code>
-* <code>args.length < 2</code> Wir prüfen, ob weniger als zwei Parameter angegeben wurden. Wenn ja, geben wir eine Fehlermeldung aus und sind fertig.
+** Das sind die sogenannten Programmparameter: Wird das Programm in der Eingabeaufforderung aufgerufen, kann man diesem zusätzliche Informationen mitgeben. In unserem Fall, welcher Text gesucht wird und in welcher Datei. Diese Informationen werden in den Parameter <code>args</code> übergeben.
+* <code>args.length < 2</code> Wir prüfen, ob weniger als zwei Parameter angegeben wurden. Wenn ja, geben wir eine Fehlermeldung aus und das Programm ist fertig.
 * <code>final lines = File(args[1]).readAsLinesSync();</code> Wir benutzen die Bibliothek <code>dart:io</code> zum Einlesen der Datei:
 ** <code>File(args[1])</code>erstellt ein Objekt der Klasse <code>File</code>, das mit dem zweiten Argument spezifiziert wird.
-** Hinweis: das erste Argument ist args[0]
+** Hinweis: das erste Argument ist args[0].
 ** Die Methode <code>readAsLinesSync()</code> der Klasse <code>File</code> liest den Inhalt der Datei und liefert die einzelnen Zeilen in einer Liste von Strings ab, die bei uns in der Variablen <code>lines</code> gespeichert wird.
 * <code>RegExp regExp = RegExp(args[0], caseSensitive: false)</code> Aus dem ersten Programmargument <code>args[0]</code> erzeugen wir ein Objekt der Klasse <code>RegExp</code>, mit der Option <code>caseSensitive</code> false, d. h. Groß-/Kleinschreibung ist bei der Stringsuche egal.
 * <code>for (var line in lines)</code> Mit dieser Schleife verarbeiten wir Zeile für Zeile, die jeweils in der Variable <code>line</code> zur Verfügung steht.
 * <code>regExp.firstMatch(line) != null</code> Wir prüfen, ob der Suchstring im Objekt <code>regExpr</code> in der Zeile <code>line</code> vorkommt: Wenn ja, wird die Zeile ausgegeben.
 
 = Programm in der Entwicklungsumgebung starten =
-* Menü <code>Run</code> - <code>Edit configuration</code> klicken
-* Es geht eine Dialogbox auf: Oben links auf das <code>+</code> klicken
+* Menü <code>Run</code> - <code>Edit configuration</code> klicken.
+* Es geht eine Dialogbox auf: Oben links auf das <code>+</code> klicken.
 * In der Liste <code>Dart Command Line App</code>
 * Name: <code>dsuche</code>
 * Dart file: Hier auf das Ordnersymbol in dem Textfeld klicken, dort Ordner <code>dsuche</code> aufklappen, im Unterordner <code>bin</code> die Datei <code>dsuche.dart</code> anklicken.
@@ -82,10 +82,10 @@ void main(List<String> args) {
 <pre>Dies ist eine Testdatei
 Suchen geht mit https://google.com
 Spezialwissen findet sich auf http://wikipedia.de
-Hab Spaß mit Programmieren.
+Hab Spaß mit Programmieren!
 </pre>
-* Programm laufen lassen: In der oberen Toolbar gibt es einen grünen <code>Pfeil rechts</code> (grünes Dreick): Draufklicken
-* Das Programm wird ausgeführt
+* Programm laufen lassen: In der oberen Toolbar gibt es einen grünen <code>Pfeil rechts</code> (grünes Dreick): Anklicken
+* Das Programm wird ausgeführt.
 * Im unteren Bereich gibt es folgende Ausgabe:
 <pre>
 dart dsuche.dart https?:// ...
@@ -94,7 +94,7 @@ Spezialwissen findet sich auf http://wikipedia.de
 
 Process finished with exit code 0
 </pre>
-* Unser Programm gibt also wie gewünscht von den existierenden 4 Zeilen aus <code>links.txt</code> genau die zwei aus, die einen Link (http:// oder https://) enthalten
+* Unser Programm gibt also wie gewünscht von den vier vorhandenen Zeilen in <code>links.txt</code> genau die zwei aus, die einen Link (http:// oder https://) enthalten!
 
 = Programm compilieren =
 == Linux ==
