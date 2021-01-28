@@ -95,7 +95,7 @@ Ein Paket, das mit <code>package:</code> beginnt muss extra in ein Projekt einge
 Wir wollen das im vorigen Kapitel benannte Paket <code>package:intl/intl.dart</code> benutzen.
 
 * Dazu benötigen wir die aktuelle Versionsnummer: Wir gehen in einem Browser auf die Seite [https://pub.dev pub.dev]
-** Dort geben wir in dem Suchfeld (mit Lupe) ein: <code>intl</code>
+** Dort geben wir in dem Suchfeld (mit Lupe) ein: <code>intl</code>.
 ** Der erste Treffer ist das Paket <code>intl</code>. In der Beschreibung steht beispielsweise:
 ** <code>v 0.16.1 / 0.17.0-nullsafety.2 • Updated: Jan 6, 2020 [Published by a pub.dev verified publisher] dart.dev </code>
 ** Die Version ist hier also <code>0.16.1</code>
@@ -103,7 +103,7 @@ Wir wollen das im vorigen Kapitel benannte Paket <code>package:intl/intl.dart</c
 <pre>
   intl: ^0.16.1
 </pre>
-* Die Zeile muss mit 2 Leerzeichen beginnen, also kein Tabulatorzeichen!
+* Die Zeile muss mit zwei Leerzeichen beginnen, also kein Tabulatorzeichen!
 * Als Versionsnummer sollte die Nummer aus der obigen Beschreibung stehen
 * <code>^0.16.1</code> bedeutet: Die Version muss größer oder gleich der Version 0.16.1 sein, aber kleiner als die nächste Hauptversionsnummer, hier <code>1.0.0</code>.
 * Weiter oben in der Datei steht eine Variante der Versionsangabe: <code>sdk: '>=2.10.0 <3.0.0'</code>. Hier muss die Version im angegebenen Bereich liegen, das ist nur eine besser dokumentierende Schreibweise von <code>^2.10.0</code>
@@ -114,22 +114,23 @@ Für Dart gilt die Konvention, dass eine Versionsnummer aus drei Nummern besteht
 Beispiele: <code>1.0.0</code> <code>4.7.12+7</code>
 
 * Wenn eine Änderung stattfindet, die nicht abwärtskompatibel ist ("breaking change"), muss die erste oder die zweite Nummer hochgezählt werden.
-* Eine Neuerung erfordert das Hochzählen der dritten Nummer
+* Eine Neuerung erfordert das Hochzählen der dritten Nummer.
 * Ändert sich die [https://de.wikipedia.org/wiki/Programmierschnittstelle API] nicht, wird die Änderung mit <code>+<zahl></code> dokumentiert.
 
 = Änderung in <code>pubspec.yaml</code> wirksam werden lassen =
 Ist in IdeaIC die Datei <code>pubspec.yaml</code> geöffnet, befinden sich über dem Dateiinhalt verschiedene Links. Mit dem Link <code>Pub get</code> wird das Werkzeug <code>pub</code> aufgerufen, das mit dem Argument <code>get</code> überprüft, ob alle Pakete aus der Datei
-schon zur Verfügung stehen. Wenn nicht wird das Paket aus dem Netz heruntergeladen und integriert.
+schon zur Verfügung stehen. Wenn nicht, wird das Paket aus dem Netz heruntergeladen und integriert.
 
-Ein Paket soll eine Aufgabe lösen, nur diese, aber gut.
+Ein Paket soll eine Aufgabe lösen, nur diese, diese Aufgabe aber gut!
 
-Das bedeutet auch, dass Pakete selber anderen Pakete benutzen. Man spricht dann davon, das Paket A von Paket B abhängt. Das Werkzeug <code>pub</code> löst diese Abhängigkeiten auf, indem Pakete, die refererenziert werden, automatisch heruntergeladen werden, falls dies nicht schon vorher passiert ist. Dabei werden die Versionsnummern 
+Das bedeutet auch, dass Pakete selber andere Pakete benutzen können. Man spricht dann davon, dass das Paket A von Paket B abhängt. Das Werkzeug <code>pub</code> löst diese Abhängigkeiten auf, indem Pakete, die refererenziert werden, automatisch heruntergeladen werden, falls dies nicht schon vorher passiert ist. Dabei werden die Versionsnummern überprüft.
 
 Probiere im Terminal (in Windows "Eingabeaufforderung") aus:
 <pre>gdev dsuche
 pub deps
 </pre>
-Es wird dann eine Liste von Paketen mit Versionsnummern ausgegeben, die in dem Projekt zur Verfügung stehen.
+
+Es wird eine Liste von Paketen mit Versionsnummern ausgegeben, die in dem Projekt zur Verfügung stehen.
 
 
 
