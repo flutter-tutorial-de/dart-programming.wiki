@@ -2,7 +2,7 @@
 
 Unser erstes Projekt ist eine einfache Textsuche in einer Datei.
 
-Dabei lernen wir die Schritte kennen, wie ein selbständiges Programm erstellt wird, mit Hilfe der Entwicklungsumgebung IdeaIC.
+Dabei lernen wir sukzessive, welche Schritte notwendig sind, um ein selbständiges Programm mit Hilfe der Entwicklungsumgebung IdeaIC zu erstellen.
 
 = Kenntnisse =
 * Projekt erstellen
@@ -18,7 +18,7 @@ Dabei lernen wir die Schritte kennen, wie ein selbständiges Programm erstellt w
 * Dart-SDK:
 ** Windows: c:\dart-sdk
 ** Linux: ~/dart-sdk
-* Es erscheint eine Listbox, dort <code>Console-Application a command-line application sample</code> anklicken
+* Es erscheint eine Listbox, dort <code>Console-Application a command-line application sample</code> anklicken.
 * <code>Next</code>-Button 
 * Project name: <code>dsuche</code>
 * Project loction:
@@ -28,16 +28,16 @@ Dabei lernen wir die Schritte kennen, wie ein selbständiges Programm erstellt w
 Damit ist das Projekt names <code>dsuche</code> erstellt.
 
 = Projekt erkunden =
-* Linke Spalte: <code>Projects</code> anklicken
-* Es wird ein Ordner namens <code>dsuche</code> sichtbar
-* auf das Symbol ">" klicken, dann klappt das Verzeichnis aus
-* Im Unterverzeichnis <code>bin</code> liegt die Datei mit dem Hauptprogramm, <code>dsuche.dart</code>
-* Im Unterverzeichnis <code>lib</code> liegt eine zweite Datei <code>dsuche.dart</code>, die ergänzenden Code enthält. In diesem Projekt brauchen wir diese Datei nicht. also löschen: <code>Rechte Maustaste</code> - <code>Delete</code>
-* ziemlich unten gibt es die Datei <code>pubspec.yaml</code> Dort werden Pakete eingetragen. In diesem Projekt brauchen wir nichts zusätzliches, daher bleibt die Datei unverändert.
+* Linke Spalte: <code>Projects</code> anklicken.
+* Es wird ein Ordner namens <code>dsuche</code> sichtbar.
+* Auf das Symbol ">" klicken, daraufhin klappt das Verzeichnis aus.
+* Im Unterverzeichnis <code>bin</code> liegt die Datei mit dem Hauptprogramm <code>dsuche.dart</code>.
+* Im Unterverzeichnis <code>lib</code> liegt eine zweite Datei <code>dsuche.dart</code>, die ergänzenden Code enthält. Da wir diese Datei in diesem Projekt nicht brauchen, löschen wir diese sofort: <code>Rechte Maustaste</code> - <code>Delete</code>.
+* Ziemlich weit unten im Verzeichnis gibt es die Datei <code>pubspec.yaml</code>. Dort werden Pakete eingetragen. In diesem Projekt brauchen wir nichts zusätzliches, daher bleibt die Datei in diesem Fall unverändert.
 
 = Programmcode in dsuche.dart =
-* links in der Projektansicht die Datei bin\dsuche.dart anklicken
-* Kopiere folgenden Code in diese Datei:
+* Links in der Projektansicht die Datei bin\dsuche.dart anklicken.
+* Nun kopieren wir folgenden Code in diese Datei:
 <pre>import 'dart:io';
 /// Durchsuchen einer Datei nach einem regulären Ausdruck.
 /// [args]: Programm-Argumente, z. B. [r'https?://', 'rechnung.txt']
