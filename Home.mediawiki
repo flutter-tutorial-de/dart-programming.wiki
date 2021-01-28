@@ -2,7 +2,7 @@
 
 Dieses Tutorial soll den Leser anleiten, Programmierkenntnisse in Dart zu erweitern, indem kleine Programme vorgestellt werden.
 Es wird vorausgesetzt, dass Grundkenntnisse von Dart vorhanden sind, wie sie 
-[https://github.com/flutter-tutorial-de/dart-basics-tutorial/wiki diesem Tutorial] vermittelt.
+[https://github.com/flutter-tutorial-de/dart-basics-tutorial/wiki in diesem Tutorial] vermittelt werden.
 
 Die Programme werden Schritt für Schritt erklärt.
 
