@@ -28,20 +28,21 @@ Der Grund ist, dass der Compiler dadurch wesentlich langsamer werden würde. Den
 Und ein Programm zum Zählen von Wörtern braucht beispielsweise keine mathematischen Funktionen usw.
 
 Es gibt eine Reihe von Paketen, die bei Dart immer vorhanden sind. Die wichtigsten sind:
-* dart:async - Asynchrone Programmierung
-* dart:collection - Weitere Container, z. B. doppelt verlinkte Listen
-* dart:convert Datenconvertierung, z. B. Bytes nach UTF-8
-* dart:core Das einzige Paket, das immer vorhanden ist, auch ohne Import: Enthält z. B. die Klasse '''String'''.
-* dart:math Mathematische Funktionen, z. B. sin()
-* dart:io Dateien, Verzeichnisse, Sockets...
-* dart:isolate Parallelausführung ("Threads")
-* dart:html Funktionen für die HTML-Bearbeitung, z. B. DOM-Elementypen
+* dart:async - Asynchrone Programmierung.
+* dart:collection - Weitere Container, z. B. doppelt verlinkte Listen.
+* dart:convert - Datenconvertierung, z. B. Bytes nach UTF-8.
+* dart:core - Das einzige Paket, das immer vorhanden ist, auch ohne Import: Enthält z. B. die Klasse '''String'''.
+* dart:math - Mathematische Funktionen, z. B. sin().
+* dart:io - Dateien, Verzeichnisse, Sockets...
+* dart:isolate - Parallelausführung ("Threads").
+* dart:html - Funktionen für die HTML-Bearbeitung, z. B. DOM-Elementypen.
 
-Wem die obigen Begriffe nichts sagen, der braucht sie auch nicht.
+Zur Beruhigung: Wem die obigen Begriffe nichts sagen, der wird sie wahrscheinlich auch in keinem Programm brauchen...
+
 
 Zu diesen von Dart vorgegebenen Paketen kommen noch Pakete von anderen Quellen, z. B. [https://pub.dev]: 
 Hier sind Tausende Pakete von verschiedenen Autoren gespeichert, die für sehr viele Aufgaben fertige Lösungen anbieten.
-Wir werden im Verlauf des Tutorials immer mal wieder darauf zurückgreifen.
+Wir werden im Verlauf des Tutorials immer wieder darauf zurückgreifen.
 
 = Beispiel: Arbeiten mit Datum und Zeit =
 Hinweis: Dieses Beispiel kann unter [https://dartpad.dev Dartpad] ausgeführt werden.
@@ -66,22 +67,22 @@ void main() {
 }
 </pre>
 * Erste Zeile siehe unten.
-* <code>DateTime(1944, 6, 6)</code> liefert ein Objekt der Klasse <code>DateTime</code> mit den Parametern Jahr, Monat und Tag. Optional sind Stunde, Minute, Sekunde und Milli- und Mikrosekunden.
-* <code>DateTime.now();</code> Es wird die statische Methode <code>now()</code> aufgerufen, die ein Instanz von <code>DateTyime</code> abliefert mit dem aktuellen Zeitpunkt.
+* <code>DateTime(1944, 6, 6)</code> liefert ein Objekt der Klasse <code>DateTime</code> mit den Parametern Jahr, Monat und Tag. Optional sind Stunde, Minute, Sekunde sowie Milli- und Mikrosekunden.
+* <code>DateTime.now();</code> Es wird die statische Methode <code>now()</code> aufgerufen, die eine Instanz von <code>DateTime</code> abliefert mit den Angaben zum aktuellen Zeitpunkt.
 * <code>'Heute ist $now'</code> Die Wandlung vom <code>DateTime</code> benutzt das amerikanische Format.
 * <code>DateTime.parse("1969-07-20 20:18:04Z")</code> So wandelt man einen String in ein <code>DateTime</code>-Objekt, mittels statischer Methode.
 * <code>now.difference(moonLanding)</code> liefert ein Objekt vom Type <code>Duration</code>, <code>.inDays</code> liefert das Attribut mit der Anzahl der Tage.
-* Das Attribut <code>weekday</code> liefert den Wochentag eines Datums als Zahl zwischen 1 und 7, 1 für Montag ...
+* Das Attribut <code>weekday</code> liefert den Wochentag eines Datums als Zahl zwischen 1 und 7, 1 für Montag usw.
 * <code>',Mo,Di,Mi,Do,Fr,Sa,So'.split(',')</code> spaltet den String in eine Liste mit 8 Elementen (erstes Element ist der Leerstring)
 ** aus dieser Liste wird dann der String mit der Wochentagsnummer herausgepickt, der Name des Wochentags.
 * Die Methode <code>add()</code> erwartet als Parameter ein Objekt des Typs <code>Duration</code> und liefert die Addition dieser Dauer zu dem Zeitpunkt des aufrufenden <code>DateTime</code>-Objekts.
-* <code>millisecondsSinceEpoch()</code> liefert die Anzahl der Millisekunden seit dem "Beginn der Epoche", das ist der 1.1.1970, des aufrufendenden Objektes.
+* <code>millisecondsSinceEpoch()</code> liefert die Anzahl der Millisekunden seit dem "Beginn der Epoche", das ist der 01.01.1970, des aufrufendenden Objektes.
 ** Der Operator <code>~/</code> ist die Ganzzahldivision, es wird also die Anzahl der Sekunden nach Epochenbeginn berechnet, das wird als "Linux-Zeit" bezeichnet.
 == Formatierung ==
-Die erste und die letzen Zeilen sind auskommentiert, weil diese im dartpad.dev nicht ausführbar sind. In anderen Ausführungsumgebungen
+Die erste und die letzten Zeilen sind auskommentiert, weil diese im dartpad.dev nicht ausführbar sind. In anderen Ausführungsumgebungen
 kann dieser Quellcode aber ausgeführt werden, wenn der Kommentar entfernt wird.
 * <code>import "..."</code> sorgt für die Verfügbarkeit der Klasse <code>DateFormat</code>.
-* <code>formatter = DateFormat('yyyy.MM.dd HH:mm:ss')</code> Der Konstruktor wird mit Platzhaltern angewiesen, wie das Format aussehen soll. <code>yyyy</code> steht für 4 stellige Jahreszahl, <code>MM</code> für zweistellige Monatsnummer, <code>dd</code> für den zweistelligen Tag im Monat usw.
+* <code>formatter = DateFormat('yyyy.MM.dd HH:mm:ss')</code> Der Konstruktor wird mit Platzhaltern angewiesen, wie das Format aussehen soll. <code>yyyy</code> steht für die vierstellige Jahreszahl, <code>MM</code> für zweistellige Monatsnummer, <code>dd</code> für den zweistelligen Tag im Monat usw.
 * Die Klasse leistet aber noch viel mehr: Es gibt Konstruktoren, die eine Lokalisierung des Datumsformats beherrschen, das Ergebnis der Formatierung passt dann zum eingestellten Ort (Länderkennung): <code>DateFormat.yMd()</code> liefert das Jahr, Monat und Tag in ortsspezifischer Reihenfolge.
 ** [https://pub.dev/documentation/intl/latest/intl/DateFormat-class.html Dokumentation]
 
@@ -94,7 +95,7 @@ Ein Paket, das mit <code>package:</code> beginnt muss extra in ein Projekt einge
 Wir wollen das im vorigen Kapitel benannte Paket <code>package:intl/intl.dart</code> benutzen.
 
 * Dazu benötigen wir die aktuelle Versionsnummer: Wir gehen in einem Browser auf die Seite [https://pub.dev pub.dev]
-** Dort geben wir in dem Suchfeld (mit Lupe) ein: code>intl</code>
+** Dort geben wir in dem Suchfeld (mit Lupe) ein: <code>intl</code>
 ** Der erste Treffer ist das Paket <code>intl</code>. In der Beschreibung steht beispielsweise:
 ** <code>v 0.16.1 / 0.17.0-nullsafety.2 • Updated: Jan 6, 2020 [Published by a pub.dev verified publisher] dart.dev </code>
 ** Die Version ist hier also <code>0.16.1</code>
