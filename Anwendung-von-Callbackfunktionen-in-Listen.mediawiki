@@ -3,7 +3,7 @@
 * [https://api.dart.dev/stable/2.7.0/dart-core/List-class.html Komplette Beschreibung der Klasse <code>List</code>]
 
 = Einfach verständliche Methoden =
-Ausführbar in [https://dartpad.dev dartpad.dev]:
+Folgenden Programmcode können wir in [https://dartpad.dev dartpad.dev] ausführen:
 <pre>void say(String prefix, List<String> list){
   print("= $prefix:");
   print(list.join('\n'));
