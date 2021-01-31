@@ -5,17 +5,17 @@ Dateien in einem Dateibaum zu finden.
 Es sind viele weitere Programme denkbar, die diese Funktionalität ebenfalls benötigen, beispielsweise ein Backupprogramm.
 
 Die Dateisuche findet in der Methode <code>searchFilePatterns()</code> statt.
-Die "Nutzfunktion", also die Suche in der Datei (Methode <code>searchFile</code>)
+Die "Nutzfunktion", also die Suche in der Datei (Methode <code>searchFile</code>),
 wird in <code>searchFilePatterns()</code> aufgerufen.
-Damit ist ein Herauslösen der Methode schwierig. Eine Callback-Funktion wäre eine Lösung, ist aber nicht flexibel.
+Damit ist ein Herauslösen der Methode schwierig. Eine Callback-Funktion wäre eine Lösung, ist aber nicht flexibel genug.
 
 Besser ist ein Objekt, das mit den zu findenden Eigenschaften der Datei "gefüttert"
 wird und einfach nacheinander die Dateinamen liefert.
 
 Dart bietet dafür tatsächlich eine Lösung, einen '''Generator'''.
 
-Wir gestalten also das Projekt so um, dass ein Generator, implementiert in
-einer eigenen Klasse für unkomplizierte weitere Verwendung, die Dateisuche
+Wir gestalten also das Projekt so um, dass ein Generator, der für eine unkomplizierte weitere Verwendung in
+einer eigenen Klasse implementiert wird, die Dateisuche
 erledigt.
 
 Da die Funktionalität des Programms nicht verändert wird, bleiben die Tests gültig
@@ -29,22 +29,21 @@ in eine Klasse eingebettet.
 Der Generator selber ist dann eine Methode, markiert mit <code>sync*</code>, wenn
 der Generator rekursiv ist, ansonsten mit <code>sync</code>.
 
-Die Methode realisiert wie üblich einen passenden Algorithmus, an den Stellen, wo
+Die Methode realisiert wie üblich einen passenden Algorithmus. An den Stellen, an denen
 das Ergebnis (in unserem Fall ein Dateiname) berechnet ist, wird dieser mit
 '''yield''' "abgeliefert".
 
-In unserem Fall wird rekursiv der Dateibaum durchlaufen, wenn die Bedingungen
+In unserem Fall wird rekursiv der Dateibaum durchlaufen. Wenn die Bedingungen
 erfüllt sind, wird die '''yield'''-Anweisung ausgeführt.
-Die Methode bleibt dann "an dieser Stelle" stehen, bis der nächste Aufruf der
+Die Methode bleibt dann "an dieser Stelle" stehen, bis durch den nächsten Aufruf der
 Methode der Ablauf genau an dieser Stelle fortgesetzt wird.
 
-Daher können beliebige Algorithmen benutzt werden, die bei jedem Aufruf nur bis zum nächsten Treffer weiterlaufen. 
+Daher können beliebige Algorithmen benutzt werden, die bei jedem Aufruf lediglich bis zum nächsten Treffer weiterlaufen. 
 
 Die Alternative wäre, alle Dateien in einer Liste aufzusammeln und dann die Liste
-abzuarbeiten. Das hat den Nachteil, dass eine lange Pause entsteht, und dass evt. viel zu viele Dateien gesammelt werden: Mit der Option --exit-files bricht das
-Programm ab, wenn "genügend" Dateien mit Treffern gefunden ist.
-Mit Generator sofort nach Eintreffen der Bedingung, wenn vorher aber die Dateien
-aufgesammelt werden, erst nach dem langdauerenden Sammeln aller Dateien.
+abzuarbeiten. Das hat den Nachteil, dass eine lange Pause entsteht, und dass evtl. viel zu viele Dateien gesammelt werden: Mit der Option --exit-files bricht das
+Programm ab, wenn "genügend" Dateien mit Treffern gefunden sind.
+Mit Generator wird eine Anweisung sofort nach Eintreffen der Bedingung ausgeführt, bei der alternativen Methode erst nach dem langwierigen Sammeln aller Dateien!
 
 = Der Quellcode =
 Bitte die Datei [https://github.com/flutter-tutorial-de/dart-programming/raw/main/resources/dgrep.v2.zip dgrep.v2.zip] herunterladen und
