@@ -129,7 +129,7 @@ Zu jeder obigen Datei gehört eine Datei, die die Unittests enthält. Per Konven
 == Linux ==
 * Terminal öffnen
 <pre>gdev dgrep
-dcompile dgrep</code>
+dcompile dgrep</pre>
 Danach gibt es die Datei <code>/usr/local/bin/dgrep</code>.
 Dieses Programm kann in der Eingabeaufforderung gestartet werden.
 <pre>dgrep -r main "~/dev/*.dart" -V2
