@@ -1,11 +1,11 @@
 = Motivation =
 == Fehlerarmut ==
-Programme enthalten Fehler, sobald sie aus mehr als wenige Zeilen enthalten.
+Programme enthalten Fehler, sobald sie aus mehr als wenigen Zeilen bestehen.
 
-Das kommt daher, weil Software im Wesentlichen aus Verzeigungen besteht. Jede Verzweigung verdoppelt die Anzahl der Zustände, die das Programm haben kann. Bei 10 Verzweigungen sind das 1024 Zustände, bei 20 Verzweigungen 1048576, also rund eine Million.
+Der Grund dafür ist, dass Software im Wesentlichen aus Verzweigungen besteht. Jede Verzweigung verdoppelt die Anzahl der Zustände, die das Programm haben kann. Bei 10 Verzweigungen sind das 1024 Zustände, bei 20 Verzweigungen 1.048.576, also rund eine Million!
 
 Kein Mensch kann ein Million Zustände überblicken: Wenn jeder Zustand mit 35 Sekunden im Kopf auf Richtigkeit geprüft wird, 
-dauert das Überdenken einer Million Zustände ein Jahr mit 24 Stunden pro Tag. Zwar hat ein guter Programmierer die Richtigkeit von - sagen wir mal - 90% der Zustände im Blick, Fehlerfreiheit erfordern aber 100.0 %.
+dauert das Überdenken einer Million Zustände ein Jahr mit 24 Arbeitsstunden pro Tag! Zwar hat ein guter Programmierer die Richtigkeit von - sagen wir mal - 90% der Zustände im Blick, Fehlerfreiheit erfordern aber volle 100.0 %!
 
 Also was tun: Wir legen Tests von den kleinsten Einheiten eines Programms an, die sich sinnvoll testen lassen. Ein solcher Test heißt
 '''Unittest'''. In einem solchen Unittest versuchen wir, alle Zustände einer "kleinen" Einheit auf Richtigkeit zu überprüfen.
@@ -18,16 +18,17 @@ Kleine "sinnvolle" Einheiten sind:
 
 == Restrukturierung (Refactoring) ==
 Aktiv genutzte Software unterliegt Änderungsbedarf:
-* Es werden mehr Funktionalitäten gewünscht
-* Es zeigen sich Fehler
-* Äußere Bedingungen ändern sich, z. B. eine verwendete Bibliothek ändert die Schnittstelle, ein Sprachmittel der Programmiersprache wird als "veraltet" (englisch deprecated) gekennzeichnet.
-In solchen Fällen kann es sinnvoll sein, nicht nur an wenigen Stellen kleine Änderungen vorzunehmen, sondern die Grundstruktur zu ändern, so dass viele Stellen betroffen sind. Diesen Vorgang nennt man '''Restrukturierung''', englisch '''Refactoring'''.
+* Es werden mehr Funktionalitäten gewünscht.
+* Es zeigen sich Fehler.
+* Äußere Bedingungen ändern sich, z. B. eine verwendete Bibliothek ändert die Schnittstelle, ein Sprachmittel der Programmiersprache wird als "veraltet" (englisch deprecated) gekennzeichnet etc.
+
+In solchen Fällen kann es sinnvoll sein, nicht nur an wenigen Stellen kleine Änderungen vorzunehmen, sondern die Grundstruktur des Programmcode zu ändern, was bedeutet, dass viele Stellen betroffen sind. Diesen Vorgang nennt man '''Restrukturierung''', englisch '''Refactoring'''.
 
 Hier sind Tests Gold wert: Jede Situation, in der ein Test die Richtigkeit nachweist, wird sich nach der Änderung wieder richtig verhalten.
 Werden also alle "Standardsituationen" mit jeweils einem Test abgebildet, so ist nachgewiesen, dass diese Standardsituationen bei der 
-Auslieferung der neuen Software richtig behandelt wird.
+Auslieferung der neuen Software richtig behandelt werden.
 
-Es muss also unser Ziel sein, möglichst viele Situationen mit Tests abzudecken. Es werden dann immer noch Fehler enthalten sein, aber eine Softwareänderung legt nicht eine ganze Produktion lahm.
+Es muss also unser Ziel sein, möglichst viele Situationen mit Tests abzudecken. Es kann dann immer noch sein, dass Fehler im Programmcode enthalten sind, aber eine Softwareänderung wird nicht die gesamte Produktion lahmlegen!
 
 = Unittests in Dart =
 Dart liefert ein Paket mit, das das Erstellen von Unittests sehr einfach gestattet.
