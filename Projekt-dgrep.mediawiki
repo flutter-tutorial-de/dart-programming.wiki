@@ -1,5 +1,5 @@
 = Zielsetzung =
-Es wir ein Kommandozeilenprogramm erstellt, das einen String, definiert mit einem regulären Ausdruck, in Dateien, evt. in mehreren Dateibäumen, sucht.
+Es wir ein Kommandozeilenprogramm erstellt, das einen String, definiert mit einem regulären Ausdruck, in Dateien oder gar mehreren Dateibäumen, sucht.
 
 Mit zahlreichen Optionen kann die Suche eingegrenzt und die Ausgabe spezifiziert werden.
 
@@ -66,7 +66,7 @@ Das Programm hat eine Erklärfunktion (Aufruf mit Option "--help" oder "-h").
 * Dart-SDK:
 ** Windows: c:\dart-sdk
 ** Linux: ~/dart-sdk
-* Es erscheint eine Listbox, dort <code>Console-Application a command-line application sample</code> anklicken
+* Es erscheint eine Listbox, dort <code>Console-Application a command-line application sample</code> anklicken.
 * <code>Next</code>-Button 
 * Project name: <code>dgrep</code>
 * Project loction:
@@ -76,10 +76,10 @@ Das Programm hat eine Erklärfunktion (Aufruf mit Option "--help" oder "-h").
 Damit ist das Projekt names <code>dgrep</code> erstellt.
 
 = Projekt erkunden =
-* Linke Spalte: <code>Projects</code> anklicken
-* Es wird ein Ordner namens <code>dgrep</code> sichtbar
-* auf das Symbol ">" klicken, dann klappt das Verzeichnis aus
-* Im Unterverzeichnis <code>bin</code> liegt die Datei mit dem Hauptprogramm, <code>dgrep.dart</code>.
+* Linke Spalte: <code>Projects</code> anklicken.
+* Es wird ein Ordner namens <code>dgrep</code> sichtbar.
+* Auf das Symbol ">" klicken, daraufhin klappt das Verzeichnis aus.
+* Im Unterverzeichnis <code>bin</code> liegt die Datei mit dem Hauptprogramm <code>dgrep.dart</code>.
 * Herunterladen der Datei [https://github.com/flutter-tutorial-de/dart-programming/raw/main/resources/dgrep.v1.zip dgrep.v1.zip] und diese im Projektverzeichnis (<code>c:\dev\dgrep</code> oder <code>~/dev/dgrep</code>) entpacken.
 
 == dgrep.dart ==
@@ -91,12 +91,12 @@ void main(List<String> arguments) {
 }
 </pre>
 * <code>package:dgrep/search_engine.dart</code> Wir importieren die Klasse <code>SearchEngine</code>.
-* <code>SearchEngine.execute(arguments);</code> Die Klasse <code>SearchEngine</code> besitzt eine statische Methode <code>execute()</code>, die als Parameter die Liste der Programmargument erhält und die Suche erledigt.
+* <code>SearchEngine.execute(arguments);</code> Die Klasse <code>SearchEngine</code> besitzt eine statische Methode <code>execute()</code>, die als Parameter die Liste der Programmargumente enthält und die Suche erledigt.
 
 == pubspec.yaml ==
-Wir verwenden zwei externe Pakete, <code>path</code> für Behandlung von Dateinamen und <code>args</code> für die Auswertung von Programmargumenten.
+Wir verwenden zwei externe Pakete, nämlich <code>path</code> für die Behandlung von Dateinamen und <code>args</code> für die Auswertung von Programmargumenten.
 
-Dazu kommt das externe Paket für Unittests <code>test</code> und die Unterstützung für die Quellcodeanalyse <code>pedantic</code>
+Dazu kommt das externe Paket für Unittests <code>test</code> und die Unterstützung für die Quellcodeanalyse <code>pedantic</code>.
 
 Die Datei <code>pubspec.yaml</code> muss deshalb so aussehen:
 <pre>name: dgrep
@@ -118,19 +118,18 @@ dev_dependencies:
 == Die Quellcodedateien ==
 Durch das obige Entpacken der Zip-Datei gibt es folgende Dateien im Verzeichnis <code>lib</code>:
 
-* Die [[Datei helper.dart]]: kleine Hilfsfunktionen, die sonst nirgens hinpassen.
-* Die [[Datei search_engine.dart]]: die Klasse <code>SearchEngine</code>, die die Suche organisiert.
+* Die [[Datei helper.dart]]: Kleine Hilfsfunktionen, die sonst nirgends hin passen.
+* Die [[Datei search_engine.dart]]: Die Klasse <code>SearchEngine</code>, die die Suche organisiert.
 
-Zu jeder obigen Datei gehört eine Datei, die die Unittests enthält. Per Konvention wird einfach ein <code>_test</code> an den Namen angehängt.
-* Die [[Datei search_engine_test.dart]]: testet die Klasse <code>SearchEngine</code>
-* Die [[Datei helper_test.dart]]: testet die Funktionen.
+Zu jeder obigen Datei gehört eine Datei, die die Unittests enthält. Per Konvention wird einfach die Ergänzung <code>_test</code> an den Namen angehängt.
+* Die [[Datei search_engine_test.dart]]: Testet die Klasse <code>SearchEngine</code>.
+* Die [[Datei helper_test.dart]]: Testet die Funktionen.
 
 = Programm compilieren =
 == Linux ==
 * Terminal öffnen
 <pre>gdev dgrep
-dcompile dgrep
-</code>
+dcompile dgrep</code>
 Danach gibt es die Datei <code>/usr/local/bin/dgrep</code>.
 Dieses Programm kann in der Eingabeaufforderung gestartet werden.
 <pre>dgrep -r main "~/dev/*.dart" -V2
