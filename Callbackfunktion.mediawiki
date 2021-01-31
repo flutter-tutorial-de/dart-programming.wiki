@@ -3,7 +3,7 @@
 In Dart ist es erlaubt, Funktionen als Parameter an Funktionen oder Methoden zu übergeben. Das erhöht die Wiederverwendbarkeit von Programmcode.
 
 == Beispiel ==
-* Eine Filterfunktion soll aus einer Liste von Strings nur bestimmte Einträge ausgeben, nämlich die, die mit einem gegebenen String anfangen:
+* Eine Filterfunktion soll aus einer Liste von Strings nur diejenigen Einträge ausgeben, die mit einem gegebenen String anfangen:
 <pre>List<String> filterStartsWith(List<String> list){
   for (line in list){
     if (line.startsWith('Hallo')){
@@ -21,12 +21,12 @@ In Dart ist es erlaubt, Funktionen als Parameter an Funktionen oder Methoden zu 
   }
 }
 </pre>
-* Die zwei Funktionen unterscheiden sich nur in der Bedingung <code>line.startsWith()</code> bzw. <code>line.endsWith()</code>
+* Die zwei Funktionen unterscheiden sich nur in der Bedingung <code>line.startsWith()</code> bzw. <code>line.endsWith()</code>.
 
 == Mit Callbackfunktion ==
 Wir formulieren die Funktion so um, dass die Bedingungsfunktion per Parameter mitgegeben wird:
 
-Hinweis: Der Datentyp einer Funktion ist <code>Function</code>
+Hinweis: Der Datentyp einer Funktion ist <code>Function</code>.
 <pre>List<String> filterList(Function filter, List<String> list){
   for (line in list){
     if (filter(line)){
@@ -39,9 +39,9 @@ Wir definieren dann die eigentlichen Filterfunktionen, die nur den Vergleich dur
 <pre>bool filterHallo(String line) => line.startsWith('Hallo');
 bool filterKuss(String line) => line.endswith('Kuss');
 </pre>
-* <code>filterHallo()</code> liefert genau dann <code>true</code> zurück, wenn <code>line</code> mit <code>Hallo</code> anfängt, sonst <code>false</code>
-* <code>filterEndsWith()</code> liefert genau dann <code>true</code> zurück, wenn <code>line</code> mit <code>Kuss</code> aufhört, sonst <code>false</code>
-und rufen die <code>filterList()</code>-Funktion damit auf:
+* <code>filterHallo()</code> liefert genau dann <code>true</code> zurück, wenn <code>line</code> mit <code>Hallo</code> anfängt, sonst <code>false</code>.
+* <code>filterEndsWith()</code> liefert genau dann <code>true</code> zurück, wenn <code>line</code> mit <code>Kuss</code> aufhört, andernfalls <code>false</code>.
+Abschließend rufen wir die <code>filterList()</code>-Funktion mit folgendem Befehl auf:
 <pre>final list =  ['Hallo Welt', 'Gruß und Kuss'];
 filterList(filterHallo, list);
 filterList(filterKuss, list);
@@ -67,7 +67,7 @@ void main(){
 * Der erste Parameter von <code>filterList()</code> wird damit genauer beschrieben also nur mit "ist eine Funktion" und der Compiler erkennt einen Fehler, wenn als Parameter beispielsweise folgende Funktion übergeben wird: <code>int length(String line) => line.length;</code> Hinweis: Der Ergebnistyp ist <code>int</code> statt <code>bool</code>.
 
 = Namenlose Funktion =
-Wir können das obige Beispiel noch mehr vereinfachen: Wir definieren keine eigene benannte Funktion <code>filterHallo()</code> mehr, sondern fügen die Bedingung gleich in den Parameter ein, das gleiche mit der Funktion <code>filterKuss()</code>:
+Wir können das obige Beispiel noch mehr vereinfachen: Wir definieren keine eigene benannte Funktion <code>filterHallo()</code> mehr, sondern fügen die Bedingung gleich in den Parameter ein. Das gleiche geschieht mit der Funktion <code>filterKuss()</code>:
 
 <pre>typedef Filter = bool Function (String);
 void filterList(Filter filter, List<String> list){
@@ -83,7 +83,7 @@ void main(){
   filterList((String line) => line.endsWith('Kuss'), list);
 }
 </pre>
-* <code>filterList((String line) => line.startsWith('Hallo'), list);</code> Als erster Parameter taucht die Funktionsdefinition auf, in der aber kein Name steht: <code>(String line) => line.startsWith('Hallo')</code>
+* <code>filterList((String line) => line.startsWith('Hallo'), list);</code> Als erster Parameter taucht die Funktionsdefinition auf, in der aber kein Name steht: <code>(String line) => line.startsWith('Hallo')</code>.
 * Diese Art von Funktion wird '''namenlose Funktion''' oder '''Lambda-Funktion''' genannt.
 * Wir können eine Lambda-Funktion auch in einer Variablen speichern:
 <pre>final filterHallo = (String line) => line.startsWith('Hallo');
