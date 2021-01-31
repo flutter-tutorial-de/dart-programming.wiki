@@ -26,14 +26,14 @@ void main(){
 }
 </pre>
 * <code>list.forEach(print)</code> Die Methode <code>forEach</code> führt die Callbackfunktion für jedes Element aus. In diesem Fall wird <code>print()</code> als Callbackfunktion genutzt. Das passt, da <code>print()</code> als Parameter einen String erwartet.
-* <code>filterAU = (String line) => line.contains('a') && line.contains('u');</code> Wir definieren eine Filterfunktion als Variable namens <code>filterAU</code>, da dieser Filter dann zweimal gebraucht wird. Die Funktion Hat den Parameter <code>line</code> und liefert den Wert <code>true</code> genau dann, wenn in <code>line</code> sowohl 'a' als auch 'u' vorkommen.
-* <code> + (1 + list.indexWhere(filterAU)).toString()</code> Die Methode <code>indexWhere()</code> liefert den ersten Index der Liste, bei der die Testfunktion (hier <code>filterAU</code>) den Wert <code>true</code> liefert. Auf diesen Index wird 1 addiert da wir die Zeilennummern bei 1 und nicht bei 0 beginnen lassen. Diese Zeilennummer wird dann mit der Methode <code>toString()</code> in einen String gewandelt, der an den String <code>Erste Zeile mit gerader Wortzahl: </code> angehängt werden kann.
+* <code>filterAU = (String line) => line.contains('a') && line.contains('u');</code> Wir definieren eine Filterfunktion als Variable namens <code>filterAU</code>, da dieser Filter dann zweimal gebraucht wird. Die Funktion hat den Parameter <code>line</code> und liefert den Wert <code>true</code> genau dann, wenn in <code>line</code> sowohl 'a' als auch 'u' vorkommen.
+* <code> + (1 + list.indexWhere(filterAU)).toString()</code> Die Methode <code>indexWhere()</code> liefert den ersten Index der Liste, bei der die Testfunktion (hier <code>filterAU</code>) den Wert <code>true</code> liefert. Auf diesen Index wird 1 addiert, da wir die Zeilennummern bei 1 und nicht bei 0 beginnen lassen. Diese Zeilennummer wird dann mit der Methode <code>toString()</code> in einen String gewandelt, der an den String <code>Erste Zeile mit gerader Wortzahl: </code> angehängt werden kann.
 * <code>lastIndexWhere()</code> funktioniert wie <code>indexWhere()</code>, nur dass der letzte Index zurückgeliefert wird.
 * <code>var list2 = list.toList();</code> Hier erstellen wir eine Kopie namens <code>list2</code> der Liste <code>list</code>. Das ist nötig, weil wir den Wert von <code>list</code> nicht ändern wollen (und auch nicht können, da '''final''').
-* <code>list2.removeWhere((line) => line.contains('z'));</code> Die Methode <code>removeWhere()</code> löscht alle Elemente, bei der die Testfunktion <code>true</code> liefert.
-* <code>list2.retainWhere((line) => line.length > 25);;</code> Die Methode <code>retainsWhere()</code> lässt alle Elemente, bei der die Testfunktion <code>true</code> liefert, alle anderen Elemente werden gelöscht.
+* <code>list2.removeWhere((line) => line.contains('z'));</code> Die Methode <code>removeWhere()</code> löscht diejenigen Elemente, bei der die Testfunktion <code>true</code> liefert.
+* <code>list2.retainWhere((line) => line.length > 25);;</code> Die Methode <code>retainsWhere()</code> lässt alle Elemente unberührt, bei der die Testfunktion <code>true</code> liefert, alle anderen Elemente werden gelöscht.
 * <code>list.firstWhere((String line) => line.split(' ').length % 2 == 0)</code> Die Methode <code>firstWhere</code> liefert das erste Element, für die die Testfunktion <code>true</code> abliefert. Unsere Testfunktion teilt <code>line</code> mittels <code>split(' ')</code> in ein Liste von Wörtern auf, deren Anzahl dann mit der Länge der Liste mittels Attribut <code>length</code> auf "gerade" geprüft wird, mathematisch ob der Rest module 2 gleich der Zahl 0 ist.
-* <code>list.lastWhere((String line) => line.split(' ').length % 2 == 1, orElse: () => '<nicht gefunden>')</code> Die Methode <code>firstWhere</code> liefert das letzte Element, für die die Testfunktion <code>true</code> abliefert. Unsere Testfunktion teilt <code>line</code> mittels <code>split(' ')</code> in ein Liste von Wörtern auf, deren Anzahl dann mit der Länge der Liste mittels Attribut <code>length</code> auf "ungerade" geprüft wird, mathematisch ob der Rest module 2 gleich der Zahl 1 ist. Es wird noch der benannte Parameter <code>orElse</code> benutzt. Der kommt zum Tragen, wenn kein Element gefunden wird. Die Callbackfunktion <code>orElse</code> hat keinen Parameter und muss einen String zurückliefern, in unserem Beispiel <code><nicht gefunden</code>
+* <code>list.lastWhere((String line) => line.split(' ').length % 2 == 1, orElse: () => '<nicht gefunden>')</code> Die Methode <code>firstWhere</code> liefert das letzte Element, für die die Testfunktion <code>true</code> abliefert. Unsere Testfunktion teilt <code>line</code> mittels <code>split(' ')</code> in eine Liste von Wörtern auf, deren Anzahl dann mit der Länge der Liste mittels Attribut <code>length</code> auf "ungerade" geprüft wird, mathematisch ob der Rest module 2 gleich der Zahl 1 ist. Es wird noch der benannte Parameter <code>orElse</code> benutzt. Der kommt zum Tragen, wenn kein Element gefunden wird. Die Callbackfunktion <code>orElse</code> hat keinen Parameter und muss einen String zurückliefern, in unserem Beispiel <code>nicht gefunden</code>.
 Hinweis: Bei den Methoden <code>firstWhere</code> und <code>lastWhere</code> muss sichergestellt sein, dass die Callbackfunktion mindestens einmal <code>true</code> liefert. Wenn nicht, muss die benannte Callbackfunktion <code>orElse</code> angegeben werden.
 
 = Sortieren =
@@ -67,7 +67,7 @@ void main(){
 * Die Methode <code>fold()</code> ruft für jedes Element die Callbackfunktion <code>combine()</code> auf.
 * <code>combine()</code> hat zwei Parameter, den vorher berechneten Wert <code>previous</code> und das aktuelle Listenelement <code>element</code>.
 * <code>combine()</code> liefert den daraus berechneten neuen Wert zurück.
-* Der erste Aufruf von <code>combine()</code> beginnt mit dem ersten Parameter von <code>fold()</code>
+* Der erste Aufruf von <code>combine()</code> beginnt mit dem ersten Parameter von <code>fold()</code>.
 <pre>class Person {
   final String name;
   final int year;
@@ -81,7 +81,7 @@ void main(){
 </pre>
 * <code>persons.fold(0, (int previous, Person person) => previous + person.year)</code> Der Anfangswert der Berechnung ist <code>0</code> (der erste Parameter von <code>fold()</code>.
 * Jeder weitere Wert wird aus dem Vorgängerwert <code>previous</code> und dem Geburtsjahr der aktuellen Person berechnet, nämlich der Summe.
-* <code>sumYears ~/ persons.length</code> Der Durchschnitt berechnet sich aus der Summe dividiert durch die Anzahl, der Listenlänge. Hinweis:  <code>~/</code> ist Ganzzahldivision
+* <code>sumYears ~/ persons.length</code> Der Durchschnitt berechnet sich aus der Summe dividiert durch die Anzahl, der Listenlänge. Hinweis:  <code>~/</code> ist Ganzzahldivision.
 
 Die Methode <code>reduce()</code> ist ähnlich, nur dass die Datentypen von <code>previous</code> und <code>element</code> gleich sind, nämlich dem Datentyp eines Listenelements.
 * <code>reduce()</code> benötigt mindestens ein Element in der Liste.
