@@ -26,7 +26,7 @@ Das nennt man einen '''Regressionstest''' ("Rückschrittstest").
 Da ein Generator normalerweise Optionen und Zustände hat, wird er üblicherweise
 in eine Klasse eingebettet.
 
-Der Generator selber ist dann eine Methode, markiert mit <code>sync*</code>, wenn
+Der Generator selbst ist dann eine Methode, markiert mit <code>sync*</code>, wenn
 der Generator rekursiv ist, ansonsten mit <code>sync</code>.
 
 Die Methode realisiert wie üblich einen passenden Algorithmus. An den Stellen, an denen
@@ -57,7 +57,7 @@ Die Dateioptionen sind naturgemäß in die [[Datei file_supplier.dart]] gewander
 
 Unser neuer Generator soll etwas allgemeiner nutzbar sein, daher kann er mehr,
 als die Textsuche benötigt.
-Diese Änderungen spiegeln sich in Suchoptionen wieder:
+Diese Änderungen spiegeln sich in den Suchoptionen wieder:
 Es kommen folgende Attribute dazu:
 <pre>  bool yieldFile = true;
   bool yieldDirectory = true;
@@ -66,8 +66,8 @@ Es kommen folgende Attribute dazu:
 </pre>
 Es kann damit festgelegt werden, welche Art von Dateien geliefert wird:
 * Verzeichnisse
-* Links, die auf Verzeichnisse zeigen
-* Links, die auf Dateien zeigen
+* Links, die auf Verzeichnisse zeigen.
+* Links, die auf Dateien zeigen.
 * Sonstige Dateien.
 
 = Umbau in der Klasse SearchEngine =
@@ -123,15 +123,15 @@ void search() {
 </pre>
 * <code>pattern2 = searchOptions.word ? '\\b$pattern\\b' : pattern;</code> Wenn die Option <code>--word</code> gesetzt ist, wird das Suchmuster ergänzt.
 * <code>fileOptions.yieldDirectory = false;</code> Standardmäßig werden alle Arten von Dateien geliefert, wir brauchen aber keine Verzeichnisnamen.
-* <code>supplier = FileSupplier(fileOptions: fileOptions, ...);</code> Der Generator wird initialiert.
+* <code>supplier = FileSupplier(fileOptions: fileOptions, ...);</code> Der Generator wird initialisiert.
 * <code>for (var filename in supplier.next())</code> In dieser Schleife wird über die Werte des Generators iteriert.
 * <code>if (!searchFile(filename))</code> Wenn die Dateisuche mit Fehler beendet wurde, wird die Statistik angepasst und abhängig vom <code>verboseLevel</code> eine Fehlermeldung ausgegeben.
-* <code>try { ... } on ExitException catch (exc)</code> In <code>searchFile</code> wird in Abhängikeit von den Optionen <code>--exit-lines</code> oder <code>--exit-files</code> der Schnellaustieg mittels der Ausnahme <code>ExitException</code> getätigt.
+* <code>try { ... } on ExitException catch (exc)</code> In <code>searchFile</code> wird in Abhängigkeit von den Optionen <code>--exit-lines</code> oder <code>--exit-files</code> der Schnellaustieg mittels der Ausnahme <code>ExitException</code> getätigt.
 * <code>print(supplier.summary[0] + hits);</code> Das <code>FileSupplier</code>-Objekt bereitet die Statistik in der Stringliste <code>summary</code> auf, die erste wird noch mit der Trefferzahl ergänzt.
 * <code>diff = DateTime.now().difference(startTime);</code> 
 ** Das (neue) Attribut <code>startTime</code> der Klasse <code>SearchEngine</code> wird mit <code>final startTime = DateTime.now();</code> initialisiert.
 ** Wir ermitteln die aktuelle Zeit mit <code>DateTime.now()</code>, das ergibt ein Objekt der Klasse <code>DateTime</code>.
 ** Die Methode <code>difference()</code> ermittelt die Differenz der aufrufenden Instanz mit einem andern <code>DateTime</code>-Objekt, hier <code>startTime</code>, Ergebnis ist ein Objekt vom Type <code>Duration</code>.
-* <code>msec = (diff.inMilliseconds % 1000).toString().padLeft(3);</code> Wir interessieren uns nur für den Rest der Millisekunden bis zu einer Sekunde, wandeln das in einen String und füllen auf drei Stellen auf, wenn nötig.
-* <code>'= runtime: ${diff.inHours}h${diff.inMinutes % 60}m${diff.inSeconds % 60}.$msec'</code> Es wird eine gut lesbare Formatierung des Zeitunterschieds aufbereitet: Stunden, den Rest der Minuten (<code>inMinutes % 60</code>), den Rest der Sekunden (<code>inSeconds % 60</code>), beispielsweise "0h12m32.012".
-* <code>if (!SearchEngine.storeResult)</code> Wenn kein Unittest vorliegt, wird das Programm sofort mit <code>exit(0)</code> beendet. Das verkürzt die Laufzeit bei vielen Dateien im Suchbaum erheblich: Sonst müssen Millionen von Strings freigegeben werden, mit der Abkürzung passiert das auf einen Schlag. Bei Unittests darf das nicht gemacht werden, da sonst die Methode <code>execute()</code> kein Ergebnis liefert, das überprüft werden kann.
+* <code>msec = (diff.inMilliseconds % 1000).toString().padLeft(3);</code> Wir interessieren uns nur für den Rest der Millisekunden bis zu einer Sekunde, wandeln das in einen String und füllen, wenn nötig, auf drei Stellen auf.
+* <code>'= runtime: ${diff.inHours}h${diff.inMinutes % 60}m${diff.inSeconds % 60}.$msec'</code> Es wird eine gut lesbare Formatierung des Zeitunterschieds aufbereitet: Stunden, den Rest der Minuten (<code>inMinutes % 60</code>) sowie den Rest der Sekunden (<code>inSeconds % 60</code>), beispielsweise "0h12m32.012".
+* <code>if (!SearchEngine.storeResult)</code> Wenn kein Unittest vorliegt, wird das Programm sofort mit <code>exit(0)</code> beendet. Das verkürzt die Laufzeit bei vielen Dateien im Suchbaum erheblich: Sonst müssen Millionen von Strings freigegeben werden, mit der Abkürzung dagegen passiert das auf einen Schlag. Bei Unittests darf das nicht gemacht werden, da sonst die Methode <code>execute()</code> kein Ergebnis liefern würde, das überprüft werden könnte.
