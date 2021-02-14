@@ -108,6 +108,13 @@ Wir wollen das im vorigen Kapitel benannte Paket <code>package:intl/intl.dart</c
 * <code>^0.16.1</code> bedeutet: Die Version muss größer oder gleich der Version 0.16.1 sein, aber kleiner als die nächste Hauptversionsnummer, hier <code>1.0.0</code>.
 * Weiter oben in der Datei steht eine Variante der Versionsangabe: <code>sdk: '>=2.10.0 <3.0.0'</code>. Hier muss die Version im angegebenen Bereich liegen, das ist nur eine besser dokumentierende Schreibweise von <code>^2.10.0</code>
 
+== Lokale Referenz ==
+Wenn ein referenziertes Paket noch nicht veröffentlicht ist, es aber lokal verfügbar ist, so wird es mit lokaler Pfadangabe in der *.yaml-Datei eingetragen.
+Es wird dabei das Verzeichnis mit der *.yaml-Datei des eingebundenen Pakets angegeben:
+<pre>...
+  dart_bones:
+     path: ../dart_bones
+</pre>
 = Konvention Versionsnummern =
 Für Dart gilt die Konvention, dass eine Versionsnummer aus drei Nummern besteht, wobei die letzte "Nummer" noch mit Zusätzen ergänzt werden kann.
 
