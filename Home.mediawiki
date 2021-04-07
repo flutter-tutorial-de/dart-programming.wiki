@@ -25,5 +25,6 @@ Die vorgestellten Programme sind Kommandozeilenprogramme, haben also keine grafi
 * [[Projekt ddouble]]: Suche nach Duplikaten von Dateien.
 
 = Weitere Tutorials =
-* [https://github.com/flutter-tutorial-de/dart-basics-tutorial/wiki#Weitere_Tutorials Dart für Anfänger]
+* [https://github.com/flutter-tutorial-de/dart-basics-tutorial/wiki Dart für Anfänger]
+* [https://github.com/flutter-tutorial-de/dart-for-programmers/wiki Dart für Programmierer]
 
